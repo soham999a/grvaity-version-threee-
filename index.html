@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GRAVITY — Computational Adaptive Intelligence | MATRIX · v3</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap');
+:root{
+  --void:#080808;--deep:#0F0F0F;--surface:#141414;
+  --border:#1E1E1E;--borderl:#262626;
+  --gold:#B8960C;--goldd:#8A6F09;--goldp:rgba(184,150,12,0.07);--goldp2:rgba(184,150,12,0.04);
+  --ivory:#F0EDE6;--ivoryd:#C8C4BC;--ivoryf:#888480;
+  --green:#1A6B3C;--red:#6B1A1A;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--void);color:var(--ivoryd);font-family:'Inter',sans-serif;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;}
+::-webkit-scrollbar{width:2px;}::-webkit-scrollbar-thumb{background:var(--goldd);}
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;height:52px;border-bottom:1px solid var(--border);background:rgba(8,8,8,0.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:0 48px;}
+.nav-brand{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--gold);display:flex;align-items:center;gap:12px;}
+.nav-sep{width:1px;height:18px;background:var(--borderl);}
+.nav-prod{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--ivory);font-weight:300;font-style:italic;}
+.nav-links{display:flex;gap:22px;}
+.nav-links a{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--ivoryf);text-decoration:none;transition:color .2s;}
+.nav-links a:hover,.nav-links a.on{color:var(--gold);}
+.nav-tag{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;color:var(--gold);border:1px solid var(--goldd);padding:3px 10px;text-transform:uppercase;}
+#pb{position:fixed;top:52px;left:0;height:1px;background:var(--gold);width:0;z-index:199;}
+.cover{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 80px 72px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.cgrid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:72px 72px;opacity:.22;}
+.cglow{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 30%,rgba(184,150,12,.05) 0%,transparent 55%);}
+.ci{position:relative;z-index:1;}
+.ceye{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:36px;display:flex;align-items:center;gap:14px;}
+.ceye::before{content:'';width:36px;height:1px;background:var(--gold);}
+.cwm{font-family:'Cormorant Garamond',serif;font-size:clamp(72px,11vw,148px);font-weight:300;line-height:.92;color:var(--ivory);letter-spacing:-.02em;margin-bottom:20px;}
+.cwm span{color:var(--gold);}
+.csub{font-family:'Inter',sans-serif;font-size:12px;font-weight:300;letter-spacing:.18em;text-transform:uppercase;color:var(--ivoryf);margin-bottom:56px;}
+.ceq{border:1px solid var(--borderl);background:var(--goldp2);padding:24px 32px;margin-bottom:56px;max-width:700px;}
+.ceq-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.ceq-t{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--ivory);line-height:1.5;}
+.ceq-t em{color:var(--gold);font-style:italic;}
+.cmeta{display:flex;gap:0;border-top:1px solid var(--border);padding-top:28px;flex-wrap:wrap;}
+.cmi{padding:0 36px 0 0;margin-right:36px;border-right:1px solid var(--border);}
+.cmi:last-child{border-right:none;padding-right:0;margin-right:0;}
+.cmi-l{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--ivoryf);margin-bottom:4px;}
+.cmi-v{font-size:13px;color:var(--ivory);}
+.S{padding:100px 80px;border-bottom:1px solid var(--border);}
+.Si{max-width:1080px;margin:0 auto;}
+.Sh{display:grid;grid-template-columns:140px 1fr;gap:48px;margin-bottom:72px;padding-bottom:40px;border-bottom:1px solid var(--border);}
+.Sn{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--gold);padding-top:6px;}
+.Se{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--ivoryf);margin-bottom:12px;}
+.St{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4.5vw,52px);font-weight:300;color:var(--ivory);line-height:1.1;margin-bottom:16px;letter-spacing:-.01em;}
+.St em{color:var(--gold);font-style:italic;}
+.Sl{font-size:14px;color:var(--ivoryd);line-height:1.8;max-width:620px;}
+h3.h3{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:var(--ivory);margin-bottom:14px;}
+h4.h4{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:400;}
+p.p{font-size:14px;line-height:1.8;color:var(--ivoryd);margin-bottom:12px;}
+.gold{color:var(--gold);}.ivory{color:var(--ivory);}.mono{font-family:'JetBrains Mono',monospace;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);}
+.g3c{background:var(--deep);padding:28px;}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);}
+.g4c{background:var(--deep);padding:24px;}
+.card{border:1px solid var(--border);background:var(--deep);padding:28px 32px;margin-bottom:16px;}
+.card-gold{border-left:3px solid var(--gold);}
+.card-green{border-left:3px solid var(--green);}
+.card-red{border-left:3px solid var(--red);}
+.pbox{border:1px solid var(--borderl);background:var(--goldp2);padding:28px 32px;margin-bottom:14px;position:relative;}
+.pbox::after{content:attr(data-n);position:absolute;top:12px;right:16px;font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:rgba(184,150,12,.05);line-height:1;}
+.ns{text-align:center;padding:72px 40px;border:1px solid var(--border);background:var(--goldp2);margin:48px 0;}
+.ns-line{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,3.5vw,36px);font-weight:300;color:var(--ivory);line-height:1.35;margin-bottom:6px;}
+.ns-line em{color:var(--gold);}
+.ns-div{width:36px;height:1px;background:var(--gold);margin:28px auto;}
+.ns-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ivoryf);}
+.dbox{border:1px solid var(--border);background:var(--deep);padding:48px;margin:36px 0;overflow-x:auto;}
+.dsvg{width:100%;display:block;margin:0 auto;}
+.rb{display:inline-block;padding:2px 10px;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;border:1px solid;}
+.rb-det{color:#4A8F6A;border-color:#1A4A2A;}
+.rb-stat{color:#8F8F4A;border-color:#4A4A1A;}
+.rb-sllm{color:#7A6A4A;border-color:#3A3A1A;}
+.rb-agent{color:#8F6A4A;border-color:#4A2A1A;}
+.rb-multi{color:#6A4A8F;border-color:#2A1A4A;}
+.rb-human{color:#4A6A8F;border-color:#1A2A4A;}
+.tbw{overflow-x:auto;border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;background:var(--deep);}
+thead th{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);padding:12px 16px;border-bottom:1px solid var(--border);text-align:left;background:var(--surface);}
+tbody td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:12px;vertical-align:top;}
+tbody td:first-child{color:var(--ivory);font-weight:400;}
+tbody tr:hover td{background:var(--goldp2);}
+.ladder{display:flex;flex-direction:column;gap:0;}
+.rung{display:grid;grid-template-columns:80px 1fr 170px;border:1px solid var(--border);border-bottom:none;background:var(--deep);transition:background .15s;}
+.rung:last-child{border-bottom:1px solid var(--border);}
+.rung:hover{background:var(--surface);}
+.rung-0{border-left:3px solid #4A8F6A;}
+.rung-1{border-left:3px solid #6A8F6A;}
+.rung-2{border-left:3px solid #8F8F4A;}
+.rung-3{border-left:3px solid #8F6A4A;}
+.rung-4{border-left:3px solid #8F4A6A;}
+.rung-5{border-left:3px solid #6A4A8F;}
+.rung-6{border-left:3px solid var(--gold);}
+.rung-lvl{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);display:flex;align-items:center;justify-content:center;padding:20px;border-right:1px solid var(--border);}
+.rung-body{padding:18px 24px;}
+.rung-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;color:var(--ivory);margin-bottom:3px;}
+.rung-desc{font-size:12px;color:var(--ivoryf);}
+.rung-cost{padding:18px 16px;border-left:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;}
+.rung-cv{font-family:'JetBrains Mono',monospace;font-size:11px;}
+.rung-arr{text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--goldd);padding:3px;background:var(--void);}
+.ledger{border:1px solid var(--border);background:var(--deep);overflow:hidden;margin-top:36px;}
+.ledger-hdr{background:var(--surface);padding:16px 28px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.ledger-ht{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);}
+.ledger-body{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.lcol{padding:28px;border-right:1px solid var(--border);}
+.lcol:last-child{border-right:none;}
+.lf{margin-bottom:16px;}
+.lf-l{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--ivoryf);margin-bottom:4px;}
+.lf-v{font-size:13px;color:var(--ivoryd);}
+.lf-v.gold{color:var(--gold);}
+.lf-v.green{color:#4A8F6A;}
+.lf-v.zero{color:#4A8F6A;font-family:'JetBrains Mono',monospace;font-size:18px;}
+.lcands{display:flex;flex-direction:column;gap:6px;margin-top:4px;}
+.lc{display:flex;align-items:center;gap:8px;}
+.lc-n{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ivoryf);width:80px;}
+.lc-bar{flex:1;height:8px;background:var(--border);}
+.lc-fill{height:100%;background:var(--goldd);}
+.lc-s{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ivoryd);width:28px;text-align:right;}
+.lc.sel .lc-n,.lc.sel .lc-s{color:var(--gold);}
+.lc.sel .lc-fill{background:var(--gold);}
+.voi-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:28px;}
+.voi-c{background:var(--deep);padding:24px;}
+.voi-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px;}
+.voi-v{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--ivory);margin-bottom:6px;}
+.voi-r{font-size:12px;color:var(--ivoryf);}
+.voi-cost{font-family:'JetBrains Mono',monospace;font-size:10px;margin-top:10px;}
+.va .voi-lbl,.va .voi-cost{color:#4A8F6A;}
+.vb .voi-lbl,.vb .voi-cost{color:#8F8F4A;}
+.vc .voi-lbl,.vc .voi-cost{color:var(--gold);}
+.atabs{display:flex;gap:0;border-bottom:1px solid var(--border);overflow-x:auto;}
+.atab{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:12px 18px;cursor:pointer;color:var(--ivoryf);border-bottom:2px solid transparent;background:none;border-top:none;border-left:none;border-right:none;white-space:nowrap;transition:color .15s;}
+.atab.on{color:var(--gold);border-bottom-color:var(--gold);}
+.apanel{display:none;padding:32px;border:1px solid var(--border);border-top:none;background:var(--deep);}
+.apanel.on{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+.af{margin-bottom:14px;}
+.af-l{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.af-v{font-size:13px;color:var(--ivoryd);line-height:1.6;}
+.atype{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;padding:2px 10px;border:1px solid;}
+.llist{display:flex;flex-direction:column;gap:2px;}
+.li{display:grid;grid-template-columns:56px 1fr 240px;border:1px solid var(--border);background:var(--deep);cursor:pointer;transition:background .15s;}
+.li:hover,.li.on{background:var(--surface);}
+.li.on{border-color:var(--goldd);}
+.li-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border);padding:20px;}
+.li.on .li-num{background:var(--gold);color:var(--void);}
+.li-main{padding:20px 28px;}
+.li-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--ivory);margin-bottom:2px;}
+.li-tag{font-size:12px;color:var(--ivoryf);}
+.li-tech{border-left:1px solid var(--border);padding:20px 16px;font-size:11px;color:var(--ivoryf);display:flex;align-items:center;}
+.lx{display:none;grid-column:1/-1;border-top:1px solid var(--border);padding:28px 28px 28px 84px;background:var(--goldp2);}
+.lx.on{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;}
+.lec h5{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.lec ul{list-style:none;}
+.lec ul li{font-size:12px;color:var(--ivoryf);padding:4px 0;border-bottom:1px solid var(--border);display:flex;gap:6px;}
+.lec ul li::before{content:'--';color:var(--goldd);flex-shrink:0;}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;}
+.pcard{border:1px solid var(--border);padding:24px;background:var(--deep);cursor:pointer;transition:border-color .15s;}
+.pcard:hover,.pcard.on{border-color:var(--gold);}
+.pc-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.pc-t{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:var(--ivory);margin-bottom:10px;}
+.pc-f{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ivoryf);line-height:2.1;}
+.pc-f span{display:block;}
+.pc-arr{color:var(--goldd);}
+.demo-wrap{border:1px solid var(--border);background:var(--deep);overflow:hidden;margin-top:36px;}
+.demo-hdr{background:var(--surface);padding:16px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.demo-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block;margin-right:6px;}
+.demo-ht{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--ivory);}
+.demo-body{padding:32px;}
+.demo-row{display:flex;gap:12px;margin-bottom:32px;}
+.demo-inp{flex:1;background:var(--void);border:1px solid var(--borderl);color:var(--ivory);padding:12px 18px;font-family:'Inter',sans-serif;font-size:14px;font-weight:300;outline:none;resize:none;transition:border-color .15s;}
+.demo-inp:focus{border-color:var(--goldd);}
+.demo-btn{background:var(--gold);color:var(--void);border:none;padding:0 24px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;white-space:nowrap;}
+.demo-btn:hover{background:#CBA50E;}
+.demo-btn:disabled{background:var(--border);color:var(--ivoryf);cursor:not-allowed;}
+.dpipe{display:none;}
+.dpipe.run{display:block;}
+.ps-list{display:flex;flex-direction:column;gap:2px;}
+.ps{display:grid;grid-template-columns:180px 1fr 120px;border:1px solid var(--border);background:var(--void);opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s;}
+.ps.vis{opacity:1;transform:none;}
+.ps.done{border-color:rgba(74,143,106,.3);}
+.ps-s{padding:10px 14px;background:var(--surface);border-right:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--ivoryf);display:flex;align-items:center;}
+.ps-d{padding:10px 14px;font-size:11px;color:var(--ivoryd);display:flex;align-items:center;}
+.ps-b{padding:10px 14px;display:flex;align-items:center;justify-content:flex-end;}
+.ps-spin{width:10px;height:10px;border:1px solid var(--borderl);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;}
+.ps-ck{font-family:'JetBrains Mono',monospace;font-size:10px;color:#4A8F6A;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.dres{display:none;margin-top:24px;}
+.dres.show{display:block;}
+.dres-hdr{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.res-met{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
+.rm{background:var(--deep);padding:20px;text-align:center;}
+.rm-val{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--gold);}
+.rm-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--ivoryf);margin-top:3px;}
+.dledger{border:1px solid var(--borderl);background:var(--void);margin-top:16px;padding:20px 24px;}
+.dl-t{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.dl-r{display:flex;gap:12px;margin-bottom:6px;font-size:11px;}
+.dl-k{color:var(--ivoryf);width:160px;flex-shrink:0;}
+.dl-v{color:var(--ivoryd);}
+.dl-v.green{color:#4A8F6A;font-family:'JetBrains Mono',monospace;}
+.kpi-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:32px;}
+.kpi-c{background:var(--deep);padding:22px;}
+.kpi-l{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--ivoryf);margin-bottom:6px;}
+.kpi-v{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--gold);}
+.kpi-u{font-size:13px;color:var(--ivoryf);margin-left:3px;}
+.eff-bars{margin-top:28px;}
+.eff-row{display:flex;align-items:center;gap:14px;margin-bottom:10px;}
+.eff-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ivoryf);width:190px;flex-shrink:0;}
+.eff-wrap{flex:1;background:var(--border);height:18px;}
+.eff-bar{height:100%;display:flex;align-items:center;padding-left:8px;font-family:'JetBrains Mono',monospace;font-size:8px;transition:width 1.2s ease-out;}
+.eb-det{background:rgba(74,143,106,.25);color:#4A8F6A;}
+.eb-stat{background:rgba(143,143,74,.25);color:#8F8F4A;}
+.eb-llm{background:rgba(143,106,74,.25);color:#8F6A4A;}
+.eb-agent{background:rgba(106,74,143,.25);color:#6A4A8F;}
+.eb-multi{background:rgba(143,74,74,.2);color:#8F4A4A;}
+.fb-loop{display:flex;align-items:center;gap:0;border:1px solid var(--border);overflow:hidden;margin-top:28px;}
+.fb-s{flex:1;padding:20px 14px;background:var(--deep);text-align:center;border-right:1px solid var(--border);}
+.fb-s:last-child{border-right:none;}
+.fb-n{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.fb-t{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:300;color:var(--ivory);}
+.oi-eq{border:1px solid var(--border);background:var(--deep);padding:48px;margin:36px 0;text-align:center;}
+.oi-wrong{margin-bottom:32px;padding-bottom:28px;border-bottom:1px solid var(--border);}
+.oi-wl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:10px;}
+.oi-we{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--ivoryf);text-decoration:line-through;text-decoration-color:var(--red);}
+.oi-rl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.oi-re{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2.5vw,26px);font-weight:300;color:var(--ivory);line-height:1.5;}
+.oi-re em{color:var(--gold);}
+.comp-pipe{display:flex;flex-direction:column;gap:0;max-width:560px;margin:24px 0;}
+.cp-s{padding:14px 20px;border:1px solid var(--border);border-bottom:none;background:var(--deep);display:flex;align-items:center;gap:12px;}
+.cp-s:last-child{border-bottom:1px solid var(--border);}
+.cp-n{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--gold);width:20px;flex-shrink:0;}
+.cp-t{font-size:13px;color:var(--ivoryd);}
+.cp-arr{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--goldd);text-align:center;padding:4px;background:var(--void);border-left:1px solid var(--border);border-right:1px solid var(--border);}
+.port-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:32px;}
+.port-c{background:var(--deep);padding:28px;cursor:default;transition:background .15s;}
+.port-c:hover{background:var(--surface);}
+.port-n{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.port-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:var(--ivory);margin-bottom:4px;}
+.port-desc{font-size:11px;color:var(--ivoryf);margin-bottom:12px;}
+.port-ags{list-style:none;display:flex;flex-direction:column;gap:3px;}
+.port-ags li{font-size:11px;color:var(--ivoryf);display:flex;gap:5px;align-items:flex-start;}
+.port-ags li::before{content:'';width:3px;height:3px;background:var(--goldd);flex-shrink:0;margin-top:6px;}
+.comp-t{width:100%;border-collapse:collapse;margin-top:32px;}
+.comp-t th{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--ivoryf);padding:10px 14px;border-bottom:1px solid var(--border);text-align:center;background:var(--surface);}
+.comp-t th:first-child,.comp-t td:first-child{text-align:left;}
+.comp-t th.gc{color:var(--gold);}
+.comp-t td{padding:10px 14px;border-bottom:1px solid var(--border);font-size:11px;text-align:center;color:var(--ivoryf);}
+.comp-t td.gc{background:var(--goldp2);}
+.cy{color:#4A8F6A;}.cp2{color:#8F8F4A;}.cn{color:#6B1A1A;}
+.ft-badge{display:inline-block;padding:2px 8px;font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:.1em;text-transform:uppercase;border:1px solid;}
+.ft-free{color:#4A8F6A;border-color:#1A4A2A;}
+.ft-self{color:var(--gold);border-color:var(--goldd);}
+.ft-opt{color:var(--ivoryf);border-color:var(--borderl);}
+.ft-paid{color:#8F4A4A;border-color:#4A1A1A;}
+.rm-phases{display:flex;border:1px solid var(--border);overflow:hidden;}
+.rm-ph{flex:1;border-right:1px solid var(--border);padding:24px 20px;background:var(--deep);cursor:pointer;transition:background .15s;position:relative;}
+.rm-ph:last-child{border-right:none;}
+.rm-ph:hover,.rm-ph.on{background:var(--surface);}
+.rm-ph.on::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--gold);}
+.rm-ph-n{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.rm-ph-name{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:300;color:var(--ivory);margin-bottom:4px;}
+.rm-ph-dur{font-size:11px;color:var(--ivoryf);}
+.rm-det{display:none;border:1px solid var(--border);border-top:none;background:var(--goldp2);padding:32px;}
+.rm-det.on{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+.rd-col h5{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.rd-col ul{list-style:none;}
+.rd-col ul li{font-size:12px;color:var(--ivoryd);padding:5px 0;border-bottom:1px solid var(--border);display:flex;gap:8px;}
+.rd-col ul li::before{content:'>';color:var(--goldd);flex-shrink:0;}
+.not-g{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);}
+.not-c{padding:36px;}
+.not-is{background:var(--goldp2);}
+.not-not{background:var(--deep);}
+.not-c h4{margin-bottom:18px;}
+.not-is h4{color:var(--gold);}
+.not-not h4{color:var(--ivoryf);}
+.not-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.not-list li{font-size:13px;padding:10px 14px;border:1px solid var(--border);display:flex;gap:10px;align-items:flex-start;}
+.not-is .not-list li{color:var(--ivory);border-color:rgba(184,150,12,.15);}
+.not-not .not-list li{color:var(--ivoryf);}
+.not-is .not-list li::before{content:'~';color:var(--gold);flex-shrink:0;}
+.not-not .not-list li::before{content:'x';color:var(--red);flex-shrink:0;}
+.manifesto{padding:100px 80px;background:var(--deep);border-top:1px solid var(--border);text-align:center;}
+.man-in{max-width:660px;margin:0 auto;}
+.man-t{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4.5vw,48px);font-weight:300;color:var(--ivory);line-height:1.2;margin-bottom:40px;letter-spacing:-.01em;}
+.man-t em{color:var(--gold);}
+.man-lines{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);margin-bottom:52px;}
+.ml{padding:18px 28px;border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ivory);}
+.ml:last-child{border-bottom:none;}
+.ml em{color:var(--gold);font-style:normal;}
+.man-close{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:300;font-style:italic;color:var(--ivoryd);line-height:1.6;margin-bottom:40px;}
+.man-sig{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);}
+footer{background:var(--void);border-top:1px solid var(--border);padding:32px 80px;display:flex;align-items:center;justify-content:space-between;}
+.ft-l{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--ivoryf);}
+.ft-r{font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:var(--ivoryf);}
+@media(max-width:1024px){
+  .cover,.S{padding-left:40px;padding-right:40px;}
+  .Sh{grid-template-columns:1fr;gap:16px;}
+  .g3,.g4{grid-template-columns:1fr 1fr;}
+  .li{grid-template-columns:48px 1fr;}
+  .li-tech{display:none;}
+  .manifesto{padding:72px 40px;}
+  footer{padding:24px 40px;flex-direction:column;gap:12px;text-align:center;}
+  .ledger-body{grid-template-columns:1fr;}
+  .lcol:first-child{border-right:none;border-bottom:1px solid var(--border);}
+  .not-g{grid-template-columns:1fr;}
+  .rm-phases{flex-direction:column;}
+}
+@media(max-width:640px){
+  .nav-links{display:none;}
+  .cover,.S{padding-left:24px;padding-right:24px;}
+  .cwm{font-size:64px;}
+  .g3,.g4{grid-template-columns:1fr;}
+  .g2,.pgrid{grid-template-columns:1fr;}
+  .res-met{grid-template-columns:repeat(2,1fr);}
+  .port-g{grid-template-columns:1fr 1fr;}
+  .kpi-g{grid-template-columns:1fr 1fr;}
+  .fb-loop{flex-direction:column;}
+  .fb-s{border-right:none;border-bottom:1px solid var(--border);}
+  .cmeta{gap:16px;}
+  .cmi{border-right:none;padding-right:0;margin-right:0;}
+  .rm-det.on{grid-template-columns:1fr;}
+  .lx.on{grid-template-columns:1fr;}
+  .apanel.on{grid-template-columns:1fr;}
+  .voi-g{grid-template-columns:1fr;}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
+@media print{.nav,#pb,.demo-btn{display:none!important;}body{background:#fff;color:#000;}}
+
+/* ── Implementation Architecture Section (S17) ── */
+.arch-hero{text-align:center;padding:48px 40px;border:1px solid var(--border);background:var(--goldp2);margin-bottom:40px;}
+.arch-hero-tag{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.arch-hero-t{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3vw,34px);font-weight:300;color:var(--ivory);line-height:1.25;margin-bottom:8px;}
+.arch-hero-t em{color:var(--gold);font-style:italic;}
+.arch-hero-sub{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ivoryf);}
+.arch-principle{border:1px solid var(--borderl);background:var(--goldp2);padding:22px 28px;margin-bottom:24px;border-left:3px solid var(--gold);}
+.arch-principle-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.arch-principle-t{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:300;color:var(--ivory);line-height:1.4;}
+.wl-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:24px;}
+.wl-c{background:var(--deep);padding:22px 24px;}
+.wl-lbl{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.wl-title{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:400;color:var(--ivory);margin-bottom:8px;}
+.wl-pipe{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ivoryf);line-height:2.1;}
+.wl-pipe span{display:block;padding-left:8px;}
+.wl-pipe .arr{color:var(--goldd);padding-left:0;}
+.wl-badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border:1px solid var(--goldd);color:var(--gold);margin-top:10px;}
+.wl-badge.fast{border-color:#1A4A2A;color:#4A8F6A;}
+.wl-badge.compute{border-color:#4A4A1A;color:#8F8F4A;}
+.wl-badge.async{border-color:#2A1A4A;color:#6A4A8F;}
+.plane-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin:28px 0;}
+.plane-c{background:var(--deep);padding:28px;}
+.plane-hdr{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px;}
+.plane-cp .plane-hdr{color:#6A4A8F;}
+.plane-ep .plane-hdr{color:#4A8F6A;}
+.plane-list{list-style:none;}
+.plane-list li{font-size:12px;color:var(--ivoryf);padding:5px 0;border-bottom:1px solid var(--border);display:flex;gap:8px;}
+.plane-list li::before{content:'--';color:var(--goldd);flex-shrink:0;}
+.cap-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin:24px 0;}
+.cap-c{background:var(--deep);padding:18px 14px;}
+.cap-hdr{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+.cap-items{list-style:none;}
+.cap-items li{font-size:11px;color:var(--ivoryf);padding:3px 0;border-bottom:1px solid rgba(30,30,30,.8);line-height:1.4;}
+.lane-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin:24px 0;}
+.lane-c{background:var(--deep);padding:22px 18px;}
+.lane-hdr{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+.lane-cpu .lane-hdr{color:#4A8F6A;}
+.lane-mem .lane-hdr{color:#8F8F4A;}
+.lane-gpu .lane-hdr{color:#6A4A8F;}
+.lane-long .lane-hdr{color:var(--gold);}
+.lane-items{list-style:none;}
+.lane-items li{font-size:11px;color:var(--ivoryf);padding:3px 0;display:flex;gap:6px;}
+.lane-items li::before{content:'·';flex-shrink:0;}
+.four-decisions{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin:28px 0;}
+.fd-c{background:var(--deep);padding:24px;}
+.fd-num{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:300;color:var(--goldd);margin-bottom:8px;opacity:.5;}
+.fd-q{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:400;color:var(--gold);margin-bottom:8px;}
+.fd-a{font-size:12px;color:var(--ivoryf);line-height:1.7;}
+.sync-async{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin:24px 0;}
+.sa-c{background:var(--deep);padding:24px;}
+.sa-hdr{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px;}
+.sa-sync .sa-hdr{color:#4A8F6A;}
+.sa-async .sa-hdr{color:#6A4A8F;}
+.sa-list{list-style:none;}
+.sa-list li{font-size:12px;color:var(--ivoryf);padding:4px 0;border-bottom:1px solid var(--border);display:flex;gap:6px;}
+.sa-list li::before{content:'→';color:var(--goldd);flex-shrink:0;}
+.stack-box{border:1px solid var(--border);background:var(--deep);padding:28px 32px;margin:24px 0;}
+.stack-phases{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:20px;}
+.sp-c{background:var(--surface);padding:22px;}
+.sp-num{font-family:'JetBrains Mono',monospace;font-size:28px;color:var(--goldd);opacity:.4;margin-bottom:6px;}
+.sp-t{font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--ivory);margin-bottom:8px;}
+.sp-items{list-style:none;}
+.sp-items li{font-size:11px;color:var(--ivoryf);padding:3px 0;font-family:'JetBrains Mono',monospace;letter-spacing:.04em;}
+.layers-new{display:flex;flex-direction:column;gap:0;border:1px solid var(--border);margin:28px 0;}
+.ln-row{display:grid;grid-template-columns:36px 160px 1fr;border-bottom:1px solid var(--border);background:var(--deep);transition:background .15s;}
+.ln-row:last-child{border-bottom:none;}
+.ln-row:hover{background:var(--surface);}
+.ln-num{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--goldd);display:flex;align-items:center;justify-content:center;padding:12px;border-right:1px solid var(--border);}
+.ln-name{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--ivory);padding:12px 16px;border-right:1px solid var(--border);display:flex;align-items:center;}
+.ln-desc{font-size:11px;color:var(--ivoryf);padding:12px 20px;display:flex;align-items:center;}
+.ln-new{background:var(--goldp2);}
+.ln-new .ln-num{color:var(--gold);}
+.ln-new .ln-name{color:var(--gold);}
+
+</style>
+<style>.v3scroll{overflow:auto;margin:20px 0}.v3table{width:100%;border-collapse:collapse;font-size:12px}.v3table th,.v3table td{padding:12px;border:1px solid var(--borderl);text-align:left;vertical-align:top}.v3table th{color:var(--gold);background:var(--surface)}.v3table tr:nth-child(even){background:var(--deep)}.v3note{border-left:2px solid var(--gold);padding:16px 20px;background:var(--goldp);margin:20px 0}.v3grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}.v3grid>div{padding:20px;border:1px solid var(--borderl);background:var(--surface)}.v3grid h3{color:var(--gold);font-size:15px;margin-bottom:8px}.v3table .G{color:#68c59b}.v3table .P,.v3table .Y{color:#d5b35b}.v3table .N{color:#999}.nav-links{overflow-x:auto;white-space:nowrap;gap:12px;margin:0 15px}.v3table input{width:100px;background:var(--deep);color:var(--ivory);border:1px solid var(--borderl);padding:7px}.v3table td:first-child{min-width:170px}@media(max-width:800px){.nav{padding:0 12px}.nav-links{display:flex}.nav-tag{display:none}}@media print{.nav,#pb{display:none}body{background:white;color:black}.v3table th,.v3table td{color:black;background:white}.S{break-inside:auto}}</style></head>
+<body>
+<div id="pb"></div>
+<nav class="nav">
+<div class="nav-brand">MATRIX<div class="nav-sep"></div><span class="nav-prod">GRAVITY</span></div>
+<div class="nav-links">
+<a href="#why">Why</a><a href="#idl">Decision Layer</a><a href="#voi">VoI</a>
+<a href="#ladder">Ladder</a><a href="#ledger">Ledger</a><a href="#layers">Layers</a>
+<a href="#agents">Agents</a><a href="#demo">Demo</a><a href="#portfolio">Portfolio</a><a href="#roadmap">Roadmap</a>
+<a href="#adaptive">Resource layer</a><a href="#q1">Q1 plan</a><a href="#market">Market</a></div>
+<div class="nav-tag">Q1 2027 · v3</div>
+</nav>
+<!-- COVER -->
+<div class="cover" id="cover">
+<div class="cgrid"></div><div class="cglow"></div>
+<div class="ci">
+<div class="ceye">MATRIX Intelligence Infrastructure -- New Platform</div>
+<div class="cwm">GRA<span>V</span>ITY</div>
+<div class="csub">Computational Adaptive Intelligence</div>
+<div class="ceq">
+<div class="ceq-lbl">Core Equation</div>
+<div class="ceq-t"><em>Optimal Intelligence</em> = f(Quality, Cost, Latency, Risk, Complexity)<br/>
+<span style="font-size:15px;color:var(--ivoryf);">The objective is not maximum intelligence. It is optimal intelligence.</span></div>
+</div>
+<div class="cmeta">
+<div class="cmi"><div class="cmi-l">Classification</div><div class="cmi-v">Technology Platform — MVP / pilot roadmap</div></div>
+<div class="cmi"><div class="cmi-l">Status</div><div class="cmi-v">API tested (reported) · Q1 pilot development</div></div>
+<div class="cmi"><div class="cmi-l">Author</div><div class="cmi-v">Somnath Banerjee MATRIX</div></div>
+<div class="cmi"><div class="cmi-l">Date</div><div class="cmi-v">December 2026</div></div>
+</div>
+</div>
+<div class="v3note" style="position:relative;z-index:2;margin:24px 0 0">v3 · 30 December 2026 · API tested as reported; cache and pre-gate code pushed, live deployment and test evidence pending. All new resource-layer capabilities are Q1 targets, not verified production features.</div></div>
+<!-- S01 WHY -->
+<section class="S" id="why">
+<div class="Si">
+<div class="Sh">
+<div class="Sn">01</div>
+<div><div class="Se">Motivation</div>
+<h2 class="St">Why <em>GRAVITY</em></h2>
+<p class="Sl">The market produces frameworks that orchestrate agents. GRAVITY asks a prior question: what form of computation is actually appropriate for this problem instance?</p></div>
+</div>
+<div class="g3" style="margin-bottom:32px;">
+<div class="g3c"><div class="h4" style="color:#8F4A4A;margin-bottom:8px;">The Current Mistake</div><p class="p">Most agentic systems default to LLM reasoning for every task. This is expensive, slow, and fragile -- because the majority of enterprise tasks are deterministic, statistical, or require only a small model.</p></div>
+<div class="g3c"><div class="h4" style="color:#8F8F4A;margin-bottom:8px;">The Research Signal</div><p class="p">RouteLLM and related work demonstrate that a learned router can reduce LLM API cost by 40-60% while maintaining benchmark quality. The router itself need not be an LLM.</p></div>
+<div class="g3c"><div class="h4" style="color:var(--gold);margin-bottom:8px;">The GRAVITY Answer</div><p class="p">An adaptive intelligence allocation system that assigns the minimum sufficient form of computation to each task -- and evolves its routing from rules toward learned decisions over time.</p></div>
+</div>
+<div class="oi-eq">
+<div class="oi-wrong">
+<div class="oi-wl">Conventional AI Thinking -- Incorrect</div>
+<div class="oi-we">More intelligence leads to a better result</div>
+</div>
+<div class="oi-rl">GRAVITY Principle -- Correct</div>
+<div class="oi-re"><em>Optimal Intelligence</em> = f( <em>Quality</em> x <em>Reliability</em> x <em>Latency</em> x <em>Cost</em> x <em>Risk</em> )</div>
+<div style="margin-top:24px;font-size:13px;color:var(--ivoryf);">The objective is not maximum intelligence. GRAVITY may deliberately spend <span style="color:#4A8F6A;">zero LLM tokens</span> when deterministic computation is sufficient. It may spend <span style="color:var(--gold);">more tokens</span> when the expected improvement justifies the cost.</div>
+</div>
+<div class="ns">
+<div class="ns-line">Algorithms where algorithms win.</div>
+<div class="ns-line">Statistics where statistics win.</div>
+<div class="ns-line">Models where models win.</div>
+<div class="ns-line">Agents where <em>reasoning</em> is required.</div>
+<div class="ns-line">Multi-agent where complexity demands it.</div>
+<div class="ns-line">Humans where <em>judgment</em> matters.</div>
+<div class="ns-div"></div>
+<div class="ns-lbl">The GRAVITY Engineering Philosophy</div>
+</div>
+</div>
+</section>
+<!-- S02 INTELLIGENCE DECISION LAYER -->
+<section class="S" id="idl">
+<div class="Si">
+<div class="Sh">
+<div class="Sn">02</div>
+<div><div class="Se">Core Architecture</div>
+<h2 class="St">The Intelligence <em>Decision Layer</em></h2>
+<p class="Sl">The central mechanism of GRAVITY. Not merely model routing -- a closed-loop system that profiles each problem, selects the cheapest sufficient computation, executes, evaluates, and feeds outcomes back into future routing.</p></div>
+</div>
+<div class="dbox">
+<svg class="dsvg" style="max-width:860px;" viewbox="0 0 860 700" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="ar" markerheight="5" markerwidth="7" orient="auto" refx="7" refy="2.5"><polygon fill="#B8960C" opacity=".5" points="0 0,7 2.5,0 5"></polygon></marker>
+<marker id="ar2" markerheight="5" markerwidth="7" orient="auto" refx="7" refy="2.5"><polygon fill="#4A8F6A" opacity=".6" points="0 0,7 2.5,0 5"></polygon></marker>
+</defs>
+<rect fill="none" height="40" stroke="#B8960C" stroke-width="1" width="200" x="330" y="10"></rect>
+<text fill="#B8960C" font-family="JetBrains Mono" font-size="10" letter-spacing="3" text-anchor="middle" x="430" y="35">TASK ARRIVES</text>
+<line marker-end="url(#ar)" stroke="#282828" stroke-width="1" x1="430" x2="430" y1="50" y2="80"></line>
+<rect fill="#141414" height="44" stroke="#262626" stroke-width="1" width="300" x="280" y="80"></rect>
+<text fill="#C8C4BC" font-family="JetBrains Mono" font-size="9" letter-spacing="2" text-anchor="middle" x="430" y="98">PROBLEM PROFILING</text>
+<text fill="#888480" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="430" y="114">Sample . Distribution . Complexity . Semantics</text>
+<line marker-end="url(#ar)" stroke="#282828" stroke-width="1" x1="430" x2="430" y1="124" y2="156"></line>
+<rect fill="#1E1E1E" height="60" stroke="#B8960C" stroke-width="1" width="460" x="200" y="156"></rect>
+<text fill="#B8960C" font-family="JetBrains Mono" font-size="10" letter-spacing="3" text-anchor="middle" x="430" y="178">INTELLIGENCE DECISION LAYER</text>
+<text fill="#888480" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="430" y="198">Value of Intelligence . Adaptive Budget . Token Compression . Decision Ledger</text>
+<line marker-end="url(#ar)" stroke="#282828" stroke-width="1" x1="430" x2="430" y1="216" y2="246"></line>
+<polygon fill="#141414" points="430,246 530,286 430,326 330,286" stroke="#262626" stroke-width="1"></polygon>
+<text fill="#F0EDE6" font-family="Cormorant Garamond" font-size="13" font-style="italic" text-anchor="middle" x="430" y="280">Is AI reasoning</text>
+<text fill="#F0EDE6" font-family="Cormorant Garamond" font-size="13" font-style="italic" text-anchor="middle" x="430" y="298">required?</text>
+<line marker-end="url(#ar2)" stroke="#1A4A2A" stroke-width="1" x1="330" x2="130" y1="286" y2="286"></line>
+<text fill="#4A8F6A" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="220" y="278">NO</text>
+<rect fill="#1A4A2A" height="56" stroke="#2A5A3A" stroke-width="1" width="140" x="30" y="258"></rect>
+<text fill="#4A8F6A" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="100" y="280">Algorithm</text>
+<text fill="#4A8F6A" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="100" y="294">Statistics / ML</text>
+<text fill="#4A8F6A" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="100" y="308">SQL / Python</text>
+<line marker-end="url(#ar)" stroke="#282828" stroke-width="1" x1="430" x2="430" y1="326" y2="358"></line>
+<text fill="#888480" font-family="JetBrains Mono" font-size="9" x="445" y="348">YES</text>
+<polygon fill="#141414" points="430,358 530,396 430,434 330,396" stroke="#262626" stroke-width="1"></polygon>
+<text fill="#F0EDE6" font-family="Cormorant Garamond" font-size="12" font-style="italic" text-anchor="middle" x="430" y="390">Smaller model</text>
+<text fill="#F0EDE6" font-family="Cormorant Garamond" font-size="12" font-style="italic" text-anchor="middle" x="430" y="406">sufficient?</text>
+<line marker-end="url(#ar)" stroke="#4A4A1A" stroke-width="1" x1="330" x2="220" y1="396" y2="396"></line>
+<text fill="#8F8F4A" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="270" y="388">YES</text>
+<rect fill="#4A4A1A" height="48" stroke="#5A5A2A" stroke-width="1" width="130" x="80" y="372"></rect>
+<text fill="#8F8F4A" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="145" y="391">Small / Local</text>
+<text fill="#8F8F4A" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="145" y="408">LLM (Ollama)</text>
+<line marker-end="url(#ar)" stroke="#282828" stroke-width="1" x1="430" x2="430" y1="434" y2="464"></line>
+<text fill="#888480" font-family="JetBrains Mono" font-size="9" x="445" y="455">NO</text>
+<rect fill="#2A1A4A" height="44" stroke="#3A2A5A" stroke-width="1" width="220" x="320" y="464"></rect>
+<text fill="#6A4A8F" font-family="JetBrains Mono" font-size="9" letter-spacing="2" text-anchor="middle" x="430" y="482">ADVANCED LLM</text>
+<text fill="#888480" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="430" y="498">Single Agent or Multi-Agent?</text>
+<line marker-end="url(#ar)" stroke="#282828" stroke-width="1" x1="370" x2="260" y1="508" y2="540"></line>
+<line marker-end="url(#ar)" stroke="#282828" stroke-width="1" x1="490" x2="600" y1="508" y2="540"></line>
+<rect fill="#141414" height="36" stroke="#282828" stroke-width="1" width="150" x="170" y="540"></rect>
+<text fill="#888480" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="245" y="562">One Specialist</text>
+<rect fill="#141414" height="36" stroke="#282828" stroke-width="1" width="150" x="530" y="540"></rect>
+<text fill="#888480" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="605" y="562">Multi-Agent</text>
+<line opacity=".4" stroke="#1A4A2A" stroke-width="1" x1="100" x2="100" y1="314" y2="616"></line>
+<line marker-end="url(#ar2)" opacity=".4" stroke="#1A4A2A" stroke-width="1" x1="100" x2="380" y1="616" y2="616"></line>
+<line opacity=".4" stroke="#4A4A1A" stroke-width="1" x1="145" x2="145" y1="420" y2="608"></line>
+<line marker-end="url(#ar)" opacity=".4" stroke="#4A4A1A" stroke-width="1" x1="145" x2="380" y1="608" y2="608"></line>
+<line marker-end="url(#ar)" stroke="#282828" stroke-width="1" x1="245" x2="380" y1="576" y2="620"></line>
+<line marker-end="url(#ar)" stroke="#282828" stroke-width="1" x1="605" x2="480" y1="576" y2="620"></line>
+<rect fill="#141414" height="40" opacity=".7" stroke="#B8960C" stroke-width="1" width="320" x="270" y="622"></rect>
+<text fill="#B8960C" font-family="JetBrains Mono" font-size="10" letter-spacing="2" text-anchor="middle" x="430" y="647">EVALUATE RESULT</text>
+<line marker-end="url(#ar)" stroke="#282828" stroke-width="1" x1="430" x2="430" y1="662" y2="682"></line>
+<rect fill="#141414" height="32" stroke="#282828" stroke-width="1" width="360" x="250" y="682"></rect>
+<text fill="#888480" font-family="JetBrains Mono" font-size="8" letter-spacing="1" text-anchor="middle" x="430" y="702">COST . QUALITY . LATENCY -- FEEDBACK -- FUTURE ROUTING</text>
+<rect fill="#B8960C" height="48" opacity=".4" stroke="#B8960C" stroke-width="1" width="150" x="680" y="258"></rect>
+<text fill="#B8960C" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="755" y="278">LEVEL 6</text>
+<text fill="#B8960C" font-family="JetBrains Mono" font-size="9" text-anchor="middle" x="755" y="295">HUMAN</text>
+<line opacity=".3" stroke="#B8960C" stroke-dasharray="4,2" stroke-width="1" x1="530" x2="680" y1="286" y2="282"></line>
+<text fill="#888480" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="610" y="278">high risk</text>
+</svg>
+</div>
+<div class="g2" style="margin-top:24px;gap:16px;">
+<div class="pbox" data-n="I"><h4 class="h4">Problem Profiling Precedes Routing</h4><p class="p">Before any routing decision, GRAVITY inspects a representative sample. For numerical data: distributions, variance, missingness, correlations. For text: semantic diversity, duplication, classification difficulty. This prevents sending entire datasets to LLMs unnecessarily.</p></div>
+<div class="pbox" data-n="II"><h4 class="h4">Closed-Loop Adaptive Learning</h4><p class="p">Every execution produces a feedback signal -- quality, cost, latency -- that feeds into future routing decisions. GRAVITY evolves: rule-based to feature-based statistical routing to learned model router to adaptive contextual routing.</p></div>
+</div>
+</div>
+<div class="Si"><div class="v3note"><b>Current decision architecture:</b> ACOE (Adaptive Computational Optimisation Engine) retains MVC (Minimum Viable Computation), contextual Bandit / MAB and Swarm Intelligence. The resource layer extends the action space to execution lane, CPU, memory, concurrency and warm capacity. Quality gates, policy constraints and escalation remain authoritative.</div></div></section>
+<!-- S03 VALUE OF INTELLIGENCE -->
+<section class="S" id="voi">
+<div class="Si">
+<div class="Sh">
+<div class="Sn">03</div>
+<div><div class="Se">Core Concept</div>
+<h2 class="St">Value of <em>Intelligence</em></h2>
+<p class="Sl">Before invoking an expensive reasoning model, GRAVITY estimates whether additional intelligence is likely to materially improve the result. This is the Value of Intelligence (VoI) -- a signature MATRIX concept.</p></div>
+</div>
+<h4 class="h4" style="margin-bottom:6px;">VoI in Practice -- Three Problem Classes</h4>
+<p class="p" style="margin-bottom:0;">The same principle applied to three representative tasks shows how radically different the optimal computation path is:</p>
+<div class="voi-g">
+<div class="voi-c va"><div class="voi-lbl">Problem A -- VoI = 0</div><div class="voi-v">Calculate avg monthly sales</div><div class="voi-r">LLM required? No. Statistical model? No. SQL/Python? Yes. Direct, exact, deterministic.</div><div class="voi-cost">Token cost: $0.00 -- Latency: less than 100ms</div></div>
+<div class="voi-c vb"><div class="voi-lbl">Problem B -- VoI = Medium</div><div class="voi-v">Forecast next month demand</div><div class="voi-r">LLM required? No. Candidates: XGBoost, ARIMA, Prophet. Choose by historical validation and data characteristics.</div><div class="voi-cost">Token cost: $0.00 -- Latency: 1-8s</div></div>
+<div class="voi-c vc"><div class="voi-lbl">Problem C -- VoI = High</div><div class="voi-v">Summarise 50 complaints</div><div class="voi-r">Large LLM direct? No. Pipeline: embed, cluster, sample representatives, targeted LLM synthesis. Reduces LLM calls from 50 to 3-5.</div><div class="voi-cost">Token cost: ~$0.003 -- Latency: 8-15s</div></div>
+</div>
+<div style="margin-top:32px;border:1px solid var(--border);background:var(--deep);padding:28px;">
+<h4 class="h4" style="margin-bottom:16px;">Intelligence Compression Pipeline -- Problem C</h4>
+<p class="p" style="margin-bottom:20px;font-size:13px;">Rather than sending 50 raw documents to an LLM, GRAVITY compresses the intelligence requirement first:</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;">
+<div>
+<div class="comp-pipe">
+<div class="cp-s"><span class="cp-n">01</span><span class="cp-t">50 raw customer complaints received</span></div>
+<div class="cp-arr">-- Filter duplicates</div>
+<div class="cp-s"><span class="cp-n">02</span><span class="cp-t">Remove duplicates and near-duplicates</span></div>
+<div class="cp-arr">-- Embed locally (Nomic, zero cost)</div>
+<div class="cp-s"><span class="cp-n">03</span><span class="cp-t">Embed all documents locally -- zero cost</span></div>
+<div class="cp-arr">-- Cluster</div>
+<div class="cp-s"><span class="cp-n">04</span><span class="cp-t">K-means clustering -- 5 complaint themes</span></div>
+<div class="cp-arr">-- Sample representatives</div>
+<div class="cp-s"><span class="cp-n">05</span><span class="cp-t">Pick 1 representative per cluster (5 docs total)</span></div>
+<div class="cp-arr">-- LLM synthesis</div>
+<div class="cp-s" style="border-color:rgba(184,150,12,.3);"><span class="cp-n">06</span><span class="cp-t gold">LLM synthesises 5 representatives into structured insight</span></div>
+</div>
+</div>
+<div>
+<h4 class="h4" style="margin-bottom:12px;">Result Comparison</h4>
+<div class="card card-red" style="margin-bottom:12px;"><h4 class="h4" style="color:#8F4A4A;">Naive Approach</h4><p class="p" style="font-size:12px;">50 documents to LLM directly. Context: ~50k tokens. Cost: ~$0.15. Noisy context degrades quality.</p></div>
+<div class="card card-green"><h4 class="h4" style="color:#4A8F6A;">GRAVITY Approach</h4><p class="p" style="font-size:12px;">5 representative documents to LLM. Context: ~5k tokens. Cost: ~$0.003. 98% cost reduction. Cleaner output.</p></div>
+<div class="card card-gold" style="margin-top:12px;"><h4 class="h4">The Principle</h4><p class="p" style="font-size:12px;">The LLM should not be treated as a database. It should receive decision-relevant context -- not the entire raw dataset.</p></div>
+</div>
+</div>
+</div>
+<div style="margin-top:32px;">
+<h3 class="h3">Adaptive Reasoning Budget</h3>
+<p class="p">GRAVITY does not allocate a fixed token budget to every task. The reasoning budget scales dynamically with complexity, uncertainty, and risk.</p>
+<div class="g4" style="margin-top:16px;">
+<div class="g4c"><div class="h4" style="color:#4A8F6A;">Low Complexity</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#4A8F6A;margin:8px 0;">0 - 2k tokens</div><p style="font-size:12px;color:var(--ivoryf);">Deterministic or small model. FAQ, data retrieval, simple classification.</p></div>
+<div class="g4c"><div class="h4" style="color:#8F8F4A;">Medium</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8F8F4A;margin:8px 0;">2k - 8k tokens</div><p style="font-size:12px;color:var(--ivoryf);">Small/medium model. Summaries, moderate research, code generation.</p></div>
+<div class="g4c"><div class="h4" style="color:var(--gold);">High</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);margin:8px 0;">8k - 20k tokens</div><p style="font-size:12px;color:var(--ivoryf);">Advanced model. Deep research, multi-step reasoning, strategy.</p></div>
+<div class="g4c"><div class="h4" style="color:#8F4A8F;">Critical</div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8F4A8F;margin:8px 0;">Adaptive + Human</div><p style="font-size:12px;color:var(--ivoryf);">Multi-agent plus verification plus human approval for high-risk decisions.</p></div>
+</div>
+<div style="margin-top:20px;border:1px solid var(--border);background:var(--deep);padding:20px 28px;">
+<h4 class="h4" style="margin-bottom:10px;">Early Stopping Logic</h4>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ivoryf);line-height:2.2;">Reason -- Evaluate -- <span style="color:var(--gold);">Confidence above threshold?</span><br/>  YES: <span style="color:#4A8F6A;">STOP. Return result.</span><br/>  NO: <span style="color:#8F8F4A;">Allocate more intelligence. Escalate one level.</span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- S04 ESCALATION LADDER -->
+<section class="S" id="ladder">
+<div class="Si">
+<div class="Sh">
+<div class="Sn">04</div>
+<div><div class="Se">Intelligence Allocation</div>
+<h2 class="St">The Escalation <em>Ladder</em></h2>
+<p class="Sl">The system does not begin at Level 4. Every task enters at Level 0 and escalates only when the current level is insufficient. This is the single most important structural principle of GRAVITY.</p></div>
+</div>
+<div class="ladder">
+<div class="rung rung-0"><div class="rung-lvl">L0</div><div class="rung-body"><div class="rung-name">Deterministic Computation</div><div class="rung-desc">Python functions . SQL queries . Mathematical algorithms . Rule engines . Regex . Data transformations . OR-Tools</div></div><div class="rung-cost"><div class="rung-cv" style="color:#4A8F6A;">Token cost: $0.00<br/>Latency: under 500ms<br/>Reliability: conditional on valid inputs and implementation</div></div></div>
+<div class="rung-arr">down -- insufficient</div>
+<div class="rung rung-1"><div class="rung-lvl">L1</div><div class="rung-body"><div class="rung-name">Statistical / ML Intelligence</div><div class="rung-desc">XGBoost . Prophet . ARIMA . Isolation Forest . K-Means . Scikit-learn . Mathematical optimisers</div></div><div class="rung-cost"><div class="rung-cv" style="color:#6A8F6A;">Token cost: $0.00<br/>Latency: 50ms - 8s<br/>Reliability: High</div></div></div>
+<div class="rung-arr">down -- insufficient</div>
+<div class="rung rung-2"><div class="rung-lvl">L2</div><div class="rung-body"><div class="rung-name">Small / Local Language Model</div><div class="rung-desc">Ollama: Mistral 7B . Llama 3.2 3B . Qwen 2.5 1.5B -- for FAQ, simple generation, classification, NL to SQL</div></div><div class="rung-cost"><div class="rung-cv" style="color:#8F8F4A;">Token cost: $0.00<br/>Latency: 0.5 - 4s<br/>Reliability: Good</div></div></div>
+<div class="rung-arr">down -- insufficient</div>
+<div class="rung rung-3"><div class="rung-lvl">L3</div><div class="rung-body"><div class="rung-name">Specialist Agent</div><div class="rung-desc">Domain-specific agent with tools: Research Agent . Vision Agent . Code Agent . SQL Agent with reasoning</div></div><div class="rung-cost"><div class="rung-cv" style="color:#8F6A4A;">Token cost: Low<br/>Latency: 3 - 20s<br/>Reliability: Good</div></div></div>
+<div class="rung-arr">down -- insufficient</div>
+<div class="rung rung-4"><div class="rung-lvl">L4</div><div class="rung-body"><div class="rung-name">Advanced Reasoning Model</div><div class="rung-desc">Ollama: Llama 3.3 70B . Optional cloud API for verified high-complexity reasoning tasks only</div></div><div class="rung-cost"><div class="rung-cv" style="color:#8F4A6A;">Token cost: Medium<br/>Latency: 5 - 30s<br/>Reliability: High</div></div></div>
+<div class="rung-arr">down -- insufficient</div>
+<div class="rung rung-5"><div class="rung-lvl">L5</div><div class="rung-body"><div class="rung-name">Multi-Agent Deliberation</div><div class="rung-desc">Planner plus Parallel Specialists plus Critic plus Synthesizer -- for complex research, strategy, and analysis requiring multiple independent perspectives</div></div><div class="rung-cost"><div class="rung-cv" style="color:#6A4A8F;">Token cost: High<br/>Latency: 15 - 90s<br/>Reliability: Validated</div></div></div>
+<div class="rung-arr">down -- high risk or low confidence</div>
+<div class="rung rung-6"><div class="rung-lvl">L6</div><div class="rung-body"><div class="rung-name">Human Decision</div><div class="rung-desc">System prepares full analysis, recommendation, and confidence report. Human makes the final call. No silent autonomous action on high-risk outcomes.</div></div><div class="rung-cost"><div class="rung-cv" style="color:var(--gold);">Token cost: Sunk<br/>Human time: Required<br/>Reliability: subject to human review</div></div></div>
+</div>
+<div style="margin-top:24px;border:1px solid var(--borderl);background:var(--goldp2);padding:20px 28px;">
+<p style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;color:var(--ivory);line-height:1.5;font-style:italic;">"The Escalation Ladder means GRAVITY starts with algorithms and climbs toward agents only when each level is demonstrably insufficient. This inverts the default assumption of agent-first systems."</p>
+</div>
+</div>
+</section>
+<!-- S05 DECISION LEDGER -->
+<section class="S" id="ledger">
+<div class="Si">
+<div class="Sh">
+<div class="Sn">05</div>
+<div><div class="Se">Explainability</div>
+<h2 class="St">The Decision <em>Ledger</em></h2>
+<p class="Sl">Every routing decision in GRAVITY is recorded with its rationale. When a client asks why the system did not use AI -- GRAVITY can answer: because AI was not the best intelligence for this problem.</p></div>
+</div>
+<div class="ledger">
+<div class="ledger-hdr"><span class="ledger-ht">GRAVITY Decision Ledger -- Execution #0042</span><span style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.1em;color:var(--ivoryf);">2026-08-15 -- 09:14:32 UTC</span></div>
+<div class="ledger-body">
+<div class="lcol">
+<div class="lf"><div class="lf-l">Task</div><div class="lf-v">Demand Forecasting -- next 30 days</div></div>
+<div class="lf"><div class="lf-l">Data Profile</div><div class="lf-v">124,000 records . structured numerical . 18 months history . weekly seasonality . low missingness 2.1 percent</div></div>
+<div class="lf"><div class="lf-l">Problem Complexity</div><div class="lf-v">Medium . Structured . No semantic reasoning required</div></div>
+<div class="lf"><div class="lf-l">Candidate Evaluation</div>
+<div class="lcands">
+<div class="lc sel"><span class="lc-n">XGBoost</span><div class="lc-bar"><div class="lc-fill" style="width:92%"></div></div><span class="lc-s">92</span></div>
+<div class="lc"><span class="lc-n">Prophet</span><div class="lc-bar"><div class="lc-fill" style="width:76%"></div></div><span class="lc-s">76</span></div>
+<div class="lc"><span class="lc-n">ARIMA</span><div class="lc-bar"><div class="lc-fill" style="width:68%"></div></div><span class="lc-s">68</span></div>
+<div class="lc"><span class="lc-n">LLM Agent</span><div class="lc-bar"><div class="lc-fill" style="width:28%"></div></div><span class="lc-s">28</span></div>
+</div>
+</div>
+</div>
+<div class="lcol">
+<div class="lf"><div class="lf-l">Selected Strategy</div><div class="lf-v gold">XGBoost -- Escalation Level 1 (Statistical/ML)</div></div>
+<div class="lf"><div class="lf-l">Reason for Selection</div><div class="lf-v">Strong historical signal . Structured numerical features . No natural-language reasoning required . Low semantic complexity . XGBoost MAPE = 4.2% on holdout</div></div>
+<div class="lf"><div class="lf-l">Rejected Alternatives</div><div class="lf-v">LLM Agent rejected: score 28 -- no NL reasoning needed, 50x more expensive, 8x slower</div></div>
+<div class="lf"><div class="lf-l">LLM Calls</div><div class="lf-v zero">0</div></div>
+<div class="lf"><div class="lf-l">Token Consumption</div><div class="lf-v zero">0 tokens</div></div>
+<div class="lf"><div class="lf-l">Estimated Cost</div><div class="lf-v zero">$0.00</div></div>
+<div class="lf"><div class="lf-l">Actual Latency</div><div class="lf-v">3.2 seconds</div></div>
+<div class="lf"><div class="lf-l">Confidence</div><div class="lf-v green">93% -- PASS (threshold: 80%)</div></div>
+<div class="lf"><div class="lf-l">Fallback Path</div><div class="lf-v">Prophet -- Small LLM -- Human Review</div></div>
+</div>
+</div>
+</div>
+<h3 class="h3" style="margin-top:48px;">The Feedback Loop -- GRAVITY Learns</h3>
+<p class="p">The routing history is not discarded. Each execution outcome trains the future routing policy:</p>
+<div class="fb-loop">
+<div class="fb-s"><div class="fb-n">01</div><div class="fb-t">Task</div></div>
+<div style="padding:0 8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--goldd);display:flex;align-items:center;">&gt;</div>
+<div class="fb-s"><div class="fb-n">02</div><div class="fb-t">Profile</div></div>
+<div style="padding:0 8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--goldd);display:flex;align-items:center;">&gt;</div>
+<div class="fb-s"><div class="fb-n">03</div><div class="fb-t">Decision</div></div>
+<div style="padding:0 8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--goldd);display:flex;align-items:center;">&gt;</div>
+<div class="fb-s"><div class="fb-n">04</div><div class="fb-t">Execute</div></div>
+<div style="padding:0 8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--goldd);display:flex;align-items:center;">&gt;</div>
+<div class="fb-s"><div class="fb-n">05</div><div class="fb-t">Evaluate</div></div>
+<div style="padding:0 8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--goldd);display:flex;align-items:center;">&gt;</div>
+<div class="fb-s"><div class="fb-n">06</div><div class="fb-t">Feedback</div></div>
+<div style="padding:0 8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--goldd);display:flex;align-items:center;">&gt;</div>
+<div class="fb-s" style="background:var(--goldp2);border-color:var(--goldd);"><div class="fb-n">07</div><div class="fb-t" style="color:var(--gold);">Better Routing</div></div>
+</div>
+<div class="g3" style="margin-top:16px;">
+<div class="g3c"><div class="h4">Phase 1 -- Rule-Based</div><p style="font-size:12px;color:var(--ivoryf);">Explicit conditions. If task_type equals forecast AND data_type equals numerical then L1. Transparent and auditable.</p></div>
+<div class="g3c"><div class="h4">Phase 2-3 -- Learned Router</div><p style="font-size:12px;color:var(--ivoryf);">Feature-based classification routing. RouteLLM-style learned router. Historical success informs future decisions automatically.</p></div>
+<div class="g3c"><div class="h4">Phase 4 -- Adaptive</div><p style="font-size:12px;color:var(--ivoryf);">"For this problem class, XGBoost historically outperforms LLM at 1/100th of cost." Contextual bandit or RL-based routing.</p></div>
+</div>
+</div>
+</section>
+<!-- S06 ARCHITECTURE -->
+<section class="S" id="arch">
+<div class="Si">
+<div class="Sh"><div class="Sn">06</div><div><div class="Se">System Design</div><h2 class="St">System <em>Architecture</em></h2><p class="Sl">Seven layers from task understanding to human control. Each layer has a distinct responsibility and can be evolved independently without redesigning the others.</p></div></div>
+<div class="dbox">
+<svg class="dsvg" style="max-width:820px;" viewbox="0 0 820 520" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="a3" markerheight="5" markerwidth="7" orient="auto" refx="7" refy="2.5"><polygon fill="#B8960C" opacity=".4" points="0 0,7 2.5,0 5"></polygon></marker></defs>
+<rect fill="#B8960C" height="50" opacity=".07" stroke="#B8960C" stroke-width="1" width="800" x="10" y="10"></rect>
+<text fill="#B8960C" font-family="JetBrains Mono" font-size="9" letter-spacing="3" text-anchor="middle" x="410" y="29">GRAVITY -- ADAPTIVE INTELLIGENCE ALLOCATION FRAMEWORK</text>
+<text fill="#888480" font-family="JetBrains Mono" font-size="8" letter-spacing="2" text-anchor="middle" x="410" y="48">Optimal Intelligence = f(Quality, Cost, Latency, Risk, Complexity)</text>
+<line marker-end="url(#a3)" stroke="#282828" stroke-width="1" x1="410" x2="410" y1="60" y2="80"></line>
+<rect fill="#141414" height="38" stroke="#262626" stroke-width="1" width="420" x="200" y="80"></rect>
+<text fill="#C8C4BC" font-family="JetBrains Mono" font-size="9" letter-spacing="2" text-anchor="middle" x="410" y="96">TASK INTELLIGENCE + PROBLEM PROFILING</text>
+<text fill="#888480" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="410" y="110">Sample . Classify . Constrain . Decompose</text>
+<line marker-end="url(#a3)" stroke="#282828" stroke-width="1" x1="410" x2="410" y1="118" y2="138"></line>
+<rect fill="#1E1E1E" height="48" stroke="#B8960C" stroke-width="1" width="620" x="100" y="138"></rect>
+<text fill="#B8960C" font-family="JetBrains Mono" font-size="10" letter-spacing="2" text-anchor="middle" x="410" y="158">INTELLIGENCE DECISION LAYER</text>
+<text fill="#888480" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="410" y="176">VoI . Adaptive Budget . Compression . Escalation Ladder L0-L6 . Decision Ledger . Feedback</text>
+<line marker-end="url(#a3)" stroke="#1A4A2A" stroke-width="1" x1="230" x2="150" y1="186" y2="218"></line>
+<line marker-end="url(#a3)" stroke="#4A4A1A" stroke-width="1" x1="410" x2="410" y1="186" y2="218"></line>
+<line marker-end="url(#a3)" stroke="#2A1A4A" stroke-width="1" x1="590" x2="670" y1="186" y2="218"></line>
+<rect fill="#1A4A2A" height="44" stroke="#2A5A3A" stroke-width="1" width="220" x="40" y="218"></rect>
+<text fill="#4A8F6A" font-family="JetBrains Mono" font-size="9" letter-spacing="2" text-anchor="middle" x="150" y="236">L0-L1 DETERMINISTIC</text>
+<text fill="#888480" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="150" y="252">Algo . SQL . Stats . ML</text>
+<rect fill="#4A4A1A" height="44" stroke="#5A5A2A" stroke-width="1" width="220" x="300" y="218"></rect>
+<text fill="#8F8F4A" font-family="JetBrains Mono" font-size="9" letter-spacing="2" text-anchor="middle" x="410" y="236">L2 SMALL AI</text>
+<text fill="#888480" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="410" y="252">Local Ollama . Free</text>
+<rect fill="#2A1A4A" height="44" stroke="#3A2A5A" stroke-width="1" width="220" x="560" y="218"></rect>
+<text fill="#6A4A8F" font-family="JetBrains Mono" font-size="9" letter-spacing="2" text-anchor="middle" x="670" y="236">L3-L5 AI REASONING</text>
+<text fill="#888480" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="670" y="252">Agents . Advanced LLM</text>
+<line marker-end="url(#a3)" stroke="#282828" stroke-width="1" x1="150" x2="370" y1="262" y2="296"></line>
+<line marker-end="url(#a3)" stroke="#282828" stroke-width="1" x1="410" x2="410" y1="262" y2="296"></line>
+<line marker-end="url(#a3)" stroke="#282828" stroke-width="1" x1="670" x2="450" y1="262" y2="296"></line>
+<rect fill="#141414" height="38" stroke="#282828" stroke-width="1" width="460" x="180" y="296"></rect>
+<text fill="#C8C4BC" font-family="JetBrains Mono" font-size="9" letter-spacing="2" text-anchor="middle" x="410" y="312">WORKFLOW ENGINE</text>
+<text fill="#888480" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="410" y="328">Sequential . Parallel . Conditional . Loops . Fallback . Checkpoint</text>
+<line marker-end="url(#a3)" stroke="#282828" stroke-width="1" x1="410" x2="410" y1="334" y2="354"></line>
+<rect fill="#141414" height="34" stroke="#282828" stroke-width="1" width="460" x="180" y="354"></rect>
+<text fill="#888480" font-family="JetBrains Mono" font-size="9" letter-spacing="2" text-anchor="middle" x="410" y="375">TOOL FABRIC -- MCP / APIs / Data</text>
+<line marker-end="url(#a3)" stroke="#282828" stroke-width="1" x1="410" x2="410" y1="388" y2="408"></line>
+<rect fill="#141414" height="30" stroke="#282828" stroke-width="1" width="220" x="180" y="408"></rect>
+<text fill="#888480" font-family="JetBrains Mono" font-size="8" letter-spacing="1" text-anchor="middle" x="290" y="427">MEMORY + STATE</text>
+<rect fill="#141414" height="30" opacity=".5" stroke="#B8960C" stroke-width="1" width="220" x="420" y="408"></rect>
+<text fill="#B8960C" font-family="JetBrains Mono" font-size="8" letter-spacing="1" text-anchor="middle" x="530" y="427">EVAL + TRACE + LEDGER</text>
+<line marker-end="url(#a3)" stroke="#282828" stroke-width="1" x1="410" x2="410" y1="438" y2="458"></line>
+<rect fill="#B8960C" height="34" opacity=".4" stroke="#B8960C" stroke-width="1" width="300" x="260" y="458"></rect>
+<text fill="#B8960C" font-family="JetBrains Mono" font-size="10" letter-spacing="3" opacity=".8" text-anchor="middle" x="410" y="477">HUMAN CONTROL -- L6</text>
+<text fill="#888480" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="410" y="491">Approval . Escalation . Override . Audit</text>
+<path d="M 760 423 Q 800 423 800 260 Q 800 138 720 138" fill="none" marker-end="url(#a3)" opacity=".25" stroke="#B8960C" stroke-dasharray="4,3" stroke-width="1"></path>
+</svg>
+</div>
+</div>
+</section>
+<!-- S07 SEVEN LAYERS -->
+<section class="S" id="layers">
+<div class="Si">
+<div class="Sh"><div class="Sn">07</div><div><div class="Se">Platform Layers</div><h2 class="St">The Seven <em>Layers</em></h2><p class="Sl">Click any layer to explore its responsibilities, technologies, and design rationale.</p></div></div>
+<div class="llist" id="llist">
+<div class="li on" onclick="tL(0)"><div class="li-num">01</div><div class="li-main"><div class="li-name">Task Intelligence</div><div class="li-tag">Intent parsing . Profiling . Decomposition . Constraint extraction</div></div><div class="li-tech">Classifiers . Pydantic . Statistical profiling</div></div>
+<div class="lx on" id="lx0"><div class="lec"><h5>Responsibilities</h5><ul><li>Parse task intent and structure requirements</li><li>Sample and profile the problem (data or text)</li><li>Estimate complexity, latency, cost constraints</li><li>Produce a Task Descriptor object for the IDL</li></ul></div><div class="lec"><h5>Technologies</h5><ul><li>Rule-based classifiers (fast, zero cost)</li><li>Pydantic schemas for Task Descriptor</li><li>Statistical profiling (pandas, scipy)</li><li>Embedding-based semantic analysis (local)</li></ul></div><div class="lec"><h5>Rationale</h5><ul><li>Separating understanding from execution improves routing</li><li>Profiling prevents over-engineering by the IDL</li><li>This layer should itself use the cheapest computation</li></ul></div></div>
+<div class="li" onclick="tL(1)"><div class="li-num">02</div><div class="li-main"><div class="li-name">Intelligence Decision Layer</div><div class="li-tag">VoI . Adaptive Budget . Compression . Decision Ledger . Feedback</div></div><div class="li-tech">Rules to Classifiers to Learned Router</div></div>
+<div class="lx" id="lx1"><div class="lec"><h5>Routing Hierarchy</h5><ul><li>Deterministic? L0 direct</li><li>Statistical/ML solvable? L1</li><li>Small LLM sufficient? L2</li><li>Tool use + reasoning? L3 specialist</li><li>Multi-perspective? L5 multi-agent</li><li>High risk + low confidence? L6 human</li></ul></div><div class="lec"><h5>VoI + Budget</h5><ul><li>Will more intelligence improve outcome materially?</li><li>Token budget scales with complexity and risk</li><li>Early stopping when confidence threshold is met</li><li>Escalate only when current level is insufficient</li></ul></div><div class="lec"><h5>Evolution</h5><ul><li>Phase 1: Rule-based routing (explicit conditions)</li><li>Phase 2: Feature-based classification</li><li>Phase 3: Learned router (RouteLLM-style)</li><li>Phase 4: Contextual bandit / adaptive RL</li></ul></div></div>
+<div class="li" onclick="tL(2)"><div class="li-num">03</div><div class="li-main"><div class="li-name">Workflow and Agent Orchestrator</div><div class="li-tag">Sequential . Parallel . Conditional . Loops . Handoffs . Human-in-loop</div></div><div class="li-tech">LangGraph . n8n . FastAPI</div></div>
+<div class="lx" id="lx2"><div class="lec"><h5>Patterns</h5><ul><li>Sequential: ordered steps with state passing</li><li>Parallel: concurrent subtasks with aggregation</li><li>Conditional: branching on intermediate results</li><li>Loops: iterative refinement to quality threshold</li><li>Agent handoff: structured transfer between specialists</li></ul></div><div class="lec"><h5>Reliability</h5><ul><li>Retry with exponential backoff (max 3x)</li><li>Fallback to alternative agent or model</li><li>Checkpoint-based durable execution</li><li>Timeout enforcement per step</li><li>Circuit breaker for tool failures</li></ul></div><div class="lec"><h5>Stack</h5><ul><li>LangGraph (MIT): workflow orchestration</li><li>n8n self-hosted: visual automation and triggers</li><li>FastAPI: execution API</li><li>SQLite to PostgreSQL: state persistence</li></ul></div></div>
+<div class="li" onclick="tL(3)"><div class="li-num">04</div><div class="li-main"><div class="li-name">Tool and MCP Fabric</div><div class="li-tag">MCP servers . Search . SQL . Python . Custom client tools</div></div><div class="li-tech">MCP . Scoped permissions . Tool registry</div></div>
+<div class="lx" id="lx3"><div class="lec"><h5>Core Tools</h5><ul><li>Web Search (Tavily / SerpAPI)</li><li>Python REPL (sandboxed Docker)</li><li>SQL execution (read-only, parameterised)</li><li>File I/O (scoped read/write)</li><li>HTTP / REST API caller</li></ul></div><div class="lec"><h5>MCP Design</h5><ul><li>Tools, Resources, Prompts as server primitives</li><li>Each client receives a scoped toolset via MCP</li><li>New tools added without changing orchestration</li><li>Permissions enforced per agent identity</li></ul></div><div class="lec"><h5>Security</h5><ul><li>Least-privilege tool access per agent</li><li>Scoped credentials per client workspace</li><li>Audit log for every tool invocation</li><li>Human consent for sensitive actions</li></ul></div></div>
+<div class="li" onclick="tL(4)"><div class="li-num">05</div><div class="li-main"><div class="li-name">Model Gateway</div><div class="li-tag">Provider-agnostic . Ollama primary . LiteLLM router . Optional cloud</div></div><div class="li-tech">LiteLLM . Ollama . OpenRouter optional</div></div>
+<div class="lx" id="lx4"><div class="lec"><h5>Model Tiers</h5><ul><li>L0: No model -- deterministic code</li><li>L1: scikit-learn, XGBoost, Prophet (zero cost)</li><li>L2: Ollama local (Mistral 7B, Llama 3.2 3B)</li><li>L3-L4: Ollama large (Llama 3.3 70B)</li><li>Optional: Commercial APIs for edge cases only</li></ul></div><div class="lec"><h5>Gateway</h5><ul><li>Unified OpenAI-compatible API across all providers</li><li>Cost tracking per request and per task</li><li>Retry and fallback across model tiers</li><li>Model version pinning per workflow</li></ul></div><div class="lec"><h5>Philosophy</h5><ul><li>The model is a component, not the architecture</li><li>GRAVITY separates: model / reasoning / orchestration / tools</li><li>Local inference is an optional execution path; hosting costs remain.</li></ul></div></div>
+<div class="li" onclick="tL(5)"><div class="li-num">06</div><div class="li-main"><div class="li-name">Memory and Knowledge</div><div class="li-tag">Working . Episodic . Semantic . Operational state</div></div><div class="li-tech">ChromaDB . SQLite . GraphRAG . Mem0</div></div>
+<div class="lx" id="lx5"><div class="lec"><h5>Memory Tiers</h5><ul><li>Working: current task state, active context</li><li>Episodic: execution history, past routing decisions</li><li>Semantic: knowledge base, embeddings, graph</li><li>Operational: workflow checkpoints, retry state</li></ul></div><div class="lec"><h5>GraphRAG</h5><ul><li>Replaces naive chunk-based RAG</li><li>Entity relationships indexed as graph nodes</li><li>Multi-hop queries for complex knowledge</li><li>LightRAG: graph plus vector hybrid retrieval</li></ul></div><div class="lec"><h5>Compression</h5><ul><li>Filter to Deduplicate to Structure to Sample</li><li>Cluster to Retrieve relevant to Compress context</li><li>LLM receives decision-relevant context only</li></ul></div></div>
+<div class="li" onclick="tL(6)"><div class="li-num">07</div><div class="li-main"><div class="li-name">Evaluation and Observability</div><div class="li-tag">Quality scores . Cost tracking . Routing eval . Decision Ledger . Regression</div></div><div class="li-tech">OpenTelemetry . Custom eval . Prometheus</div></div>
+<div class="lx" id="lx6"><div class="lec"><h5>Per-Execution</h5><ul><li>Task classification and routing decision logged</li><li>All agents, models, tools invoked recorded</li><li>Quality score per output</li><li>Token consumption and monetary cost</li><li>Total latency with per-step breakdown</li></ul></div><div class="lec"><h5>Eval Dimensions</h5><ul><li>Task success rate (binary + graded)</li><li>Routing accuracy (correct escalation level?)</li><li>Hallucination detection rate</li><li>Confidence calibration</li><li>Cost-quality Pareto frontier position</li></ul></div><div class="lec"><h5>Tooling</h5><ul><li>OpenTelemetry: distributed tracing</li><li>Prometheus + Grafana: metrics dashboards</li><li>Golden datasets: regression testing</li><li>A/B routing evaluation framework</li></ul></div></div>
+</div>
+</div>
+</section>
+<!-- S08 ROUTING MATRIX -->
+<section class="S" id="routing">
+<div class="Si">
+<div class="Sh"><div class="Sn">08</div><div><div class="Se">Task Routing</div><h2 class="St">Routing <em>Matrix</em></h2><p class="Sl">The most important design decision: where does each task type route? The majority of enterprise tasks do not require multi-agent LLM workflows.</p></div></div>
+<div class="tbw">
+<table>
+<thead><tr><th>Task</th><th>Level</th><th>Route</th><th>Why Not LLM</th></tr></thead>
+<tbody>
+<tr><td>Calculate average monthly revenue</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4A8F6A;">L0</td><td><span class="rb rb-det">SQL / Python</span></td><td style="color:var(--ivoryf);font-size:12px;">Exact, deterministic. LLM cannot improve on a SQL query.</td></tr>
+<tr><td>Forecast next quarter demand</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6A8F6A;">L1</td><td><span class="rb rb-stat">XGBoost / Prophet</span></td><td style="color:var(--ivoryf);font-size:12px;">Structured data + history. ML model outperforms LLM. No generative hallucination; model error remains.</td></tr>
+<tr><td>Detect anomalies in transactions</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6A8F6A;">L1</td><td><span class="rb rb-stat">Isolation Forest</span></td><td style="color:var(--ivoryf);font-size:12px;">Statistical detection: fast, explainable, no model cost.</td></tr>
+<tr><td>Optimise delivery routes</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4A8F6A;">L0</td><td><span class="rb rb-det">OR-Tools</span></td><td style="color:var(--ivoryf);font-size:12px;">Mathematical optimiser solves or approximates VRP under constraints. No LLM can match this.</td></tr>
+<tr><td>Answer product FAQ</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#8F8F4A;">L2</td><td><span class="rb rb-sllm">Mistral 7B (Ollama)</span></td><td style="color:var(--ivoryf);font-size:12px;">Sub-second, zero API cost, sufficient quality.</td></tr>
+<tr><td>Summarise 50 customer complaints</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#8F8F4A;">L1+L2</td><td><span class="rb rb-stat">Cluster</span> + <span class="rb rb-sllm">Small LLM</span></td><td style="color:var(--ivoryf);font-size:12px;">Intelligence Compression: embed, cluster, sample, LLM synthesis. 98% token reduction.</td></tr>
+<tr><td>Generate product listing from photo</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#8F6A4A;">L3</td><td><span class="rb rb-agent">Vision + LLM</span></td><td style="color:var(--ivoryf);font-size:12px;">Vision model extracts features, small LLM writes copy. Not multi-agent.</td></tr>
+<tr><td>Research Oman real estate market</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6A4A8F;">L5</td><td><span class="rb rb-multi">Multi-Agent</span></td><td style="color:var(--ivoryf);font-size:12px;">Planner, parallel researchers, analyst, fact checker, synthesizer.</td></tr>
+<tr><td>Analyse 12% quarterly sales decline</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6A4A8F;">L1+L3+L5</td><td><span class="rb rb-stat">Stat</span> + <span class="rb rb-agent">Agent</span> + <span class="rb rb-multi">Synth</span></td><td style="color:var(--ivoryf);font-size:12px;">SQL for data, forecasting for trend, research agent, synthesizer.</td></tr>
+<tr><td>High-risk financial decision</td><td style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold);">L6</td><td><span class="rb rb-human">Human</span></td><td style="color:var(--ivoryf);font-size:12px;">System prepares analysis. Human decides. Always.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- S09 AGENTS -->
+<section class="S" id="agents">
+<div class="Si">
+<div class="Sh"><div class="Sn">09</div><div><div class="Se">Agent Design</div><h2 class="St">Agent <em>Registry</em></h2><p class="Sl">Not all agents are LLM agents. The registry defines each agent's type, escalation level, cost profile, and fallback path.</p></div></div>
+<div class="atabs">
+<button class="atab on" onclick="sA('research',this)">Research</button>
+<button class="atab" onclick="sA('forecast',this)">Forecasting</button>
+<button class="atab" onclick="sA('analyst',this)">Data Analyst</button>
+<button class="atab" onclick="sA('sql',this)">SQL</button>
+<button class="atab" onclick="sA('anomaly',this)">Anomaly</button>
+<button class="atab" onclick="sA('planner',this)">Planner</button>
+<button class="atab" onclick="sA('critic',this)">Critic</button>
+<button class="atab" onclick="sA('synth',this)">Synthesizer</button>
+</div>
+<div>
+<div class="apanel on" id="ap-research"><div><div class="af"><div class="af-l">Agent ID</div><div class="af-v mono">gravity.agent.research.v1</div></div><div class="af"><div class="af-l">Type</div><div><span class="atype" style="color:#6A4A8F;border-color:#2A1A4A;">LLM + Tools -- Escalation L3</span></div></div><div class="af"><div class="af-l">Purpose</div><div class="af-v">Open-ended research, web retrieval, multi-source synthesis. Used when task requires web retrieval plus reasoning. NOT a default route.</div></div><div class="af"><div class="af-l">Model</div><div class="af-v mono">Ollama:llama3.3 . optional cloud fallback</div></div></div><div><div class="af"><div class="af-l">Tools</div><div class="af-v mono">web_search . url_fetch . document_reader . note_writer</div></div><div class="af"><div class="af-l">Cost Profile</div><div class="af-v">Medium -- LLM plus tool calls. Batch-safe when not real-time.</div></div><div class="af"><div class="af-l">Reliability</div><div class="af-v">Target 0.82+ -- Requires Critic validation for high-stakes outputs</div></div><div class="af"><div class="af-l">Fallback</div><div class="af-v mono">gravity.agent.research.lightweight then human escalation</div></div></div></div>
+<div class="apanel" id="ap-forecast"><div><div class="af"><div class="af-l">Agent ID</div><div class="af-v mono">gravity.agent.forecasting.v1</div></div><div class="af"><div class="af-l">Type</div><div><span class="atype" style="color:#8F8F4A;border-color:#4A4A1A;">Statistical / ML -- Escalation L1</span></div></div><div class="af"><div class="af-l">Purpose</div><div class="af-v">Time-series forecasting, demand prediction. Uses statistical and ML models. NOT an LLM. This agent exemplifies the GRAVITY principle.</div></div><div class="af"><div class="af-l">Models</div><div class="af-v mono">Prophet . XGBoost . ARIMA . LightGBM -- selected by validation</div></div></div><div><div class="af"><div class="af-l">LLM Calls</div><div class="af-v" style="color:#4A8F6A;font-family:'JetBrains Mono',monospace;">0 -- never required</div></div><div class="af"><div class="af-l">Cost</div><div class="af-v">Very low -- CPU only. Near zero marginal cost per run.</div></div><div class="af"><div class="af-l">Note</div><div class="af-v" style="color:var(--gold);font-style:italic;font-family:'Cormorant Garamond',serif;font-size:15px;">A statistical model, not an LLM, is the correct choice for structured forecasting. This is the GRAVITY distinction.</div></div></div></div>
+<div class="apanel" id="ap-analyst"><div><div class="af"><div class="af-l">Agent ID</div><div class="af-v mono">gravity.agent.data_analyst.v1</div></div><div class="af"><div class="af-l">Type</div><div><span class="atype" style="color:#4A7F8F;border-color:#1A3A4A;">Hybrid: Code + LLM -- L2/L3</span></div></div><div class="af"><div class="af-l">Purpose</div><div class="af-v">EDA, statistical summaries, chart generation. LLM generates code; deterministic Python executes it.</div></div><div class="af"><div class="af-l">Model</div><div class="af-v mono">Ollama:mistral (code gen) + pandas/matplotlib (execution)</div></div></div><div><div class="af"><div class="af-l">Tools</div><div class="af-v mono">python_repl . file_reader . chart_renderer . sql_executor</div></div><div class="af"><div class="af-l">Cost</div><div class="af-v">Low -- small model generates code; deterministic execution is free.</div></div><div class="af"><div class="af-l">Output</div><div class="af-v mono">{ findings[], charts[], statistics{}, confidence: float }</div></div></div></div>
+<div class="apanel" id="ap-sql"><div><div class="af"><div class="af-l">Agent ID</div><div class="af-v mono">gravity.agent.sql.v1</div></div><div class="af"><div class="af-l">Type</div><div><span class="atype" style="color:#4A8F6A;border-color:#1A4A2A;">Deterministic + Optional LLM -- L0/L2</span></div></div><div class="af"><div class="af-l">Purpose</div><div class="af-v">Structured data retrieval. SQL execution is deterministic; LLM only used for NL to SQL translation when needed.</div></div><div class="af"><div class="af-l">Security</div><div class="af-v">Read-only by default. No DDL. Parameterised queries. Scoped credentials per client.</div></div></div><div><div class="af"><div class="af-l">Latency</div><div class="af-v">Under 500ms direct SQL -- 2 to 5s NL to SQL path</div></div><div class="af"><div class="af-l">Cost</div><div class="af-v">Very low -- small model for NL to SQL only. Query execution is free.</div></div></div></div>
+<div class="apanel" id="ap-anomaly"><div><div class="af"><div class="af-l">Agent ID</div><div class="af-v mono">gravity.agent.anomaly.v1</div></div><div class="af"><div class="af-l">Type</div><div><span class="atype" style="color:#8F8F4A;border-color:#4A4A1A;">Statistical / ML -- L1</span></div></div><div class="af"><div class="af-l">Purpose</div><div class="af-v">Anomaly and outlier detection in transactional or operational data. Uses statistical pipelines. Not LLMs.</div></div><div class="af"><div class="af-l">Methods</div><div class="af-v mono">Isolation Forest . Z-score . IQR . DBSCAN . LSTM-Autoencoder</div></div></div><div><div class="af"><div class="af-l">LLM Calls</div><div class="af-v" style="color:#4A8F6A;font-family:'JetBrains Mono',monospace;">0 -- never required for detection</div></div><div class="af"><div class="af-l">Cost</div><div class="af-v">Very low -- CPU-only inference.</div></div></div></div>
+<div class="apanel" id="ap-planner"><div><div class="af"><div class="af-l">Agent ID</div><div class="af-v mono">gravity.agent.planner.v1</div></div><div class="af"><div class="af-l">Type</div><div><span class="atype" style="color:#6A4A8F;border-color:#2A1A4A;">LLM Reasoning -- L4</span></div></div><div class="af"><div class="af-l">Purpose</div><div class="af-v">Decomposes complex tasks into executable subtasks. Creates execution plans for multi-agent workflows. Used only when tasks are genuinely open-ended.</div></div><div class="af"><div class="af-l">Output</div><div class="af-v mono">ExecutionPlan { steps[], dependencies[], parallel_groups[], checkpoints[] }</div></div></div><div><div class="af"><div class="af-l">Validation</div><div class="af-v">Plans validated against schema before execution. Invalid plans are rejected, not executed.</div></div><div class="af"><div class="af-l">Risk</div><div class="af-v">Medium -- plans reviewed by Critic agent before dispatch.</div></div></div></div>
+<div class="apanel" id="ap-critic"><div><div class="af"><div class="af-l">Agent ID</div><div class="af-v mono">gravity.agent.critic.v1</div></div><div class="af"><div class="af-l">Type</div><div><span class="atype" style="color:#6A4A8F;border-color:#2A1A4A;">LLM Evaluation -- L4</span></div></div><div class="af"><div class="af-l">Purpose</div><div class="af-v">Evaluates and challenges outputs from other agents. Identifies gaps, unsupported claims, inconsistencies. Checks factual grounding.</div></div><div class="af"><div class="af-l">Output</div><div class="af-v mono">{ quality_score: float, issues[], verdict: PASS|REVISE|ESCALATE }</div></div></div><div><div class="af"><div class="af-l">Max Cycles</div><div class="af-v">3 critique-revision cycles before human escalation</div></div><div class="af"><div class="af-l">Model</div><div class="af-v mono">Different model from generator preferred -- cross-model critique is more robust</div></div></div></div>
+<div class="apanel" id="ap-synth"><div><div class="af"><div class="af-l">Agent ID</div><div class="af-v mono">gravity.agent.synthesizer.v1</div></div><div class="af"><div class="af-l">Type</div><div><span class="atype" style="color:#6A4A8F;border-color:#2A1A4A;">LLM Generation -- L4</span></div></div><div class="af"><div class="af-l">Purpose</div><div class="af-v">Aggregates outputs from multiple agents into a coherent final report. Only synthesises from provided agent outputs -- does not introduce new facts.</div></div><div class="af"><div class="af-l">Output</div><div class="af-v mono">{ executive_summary, sections[], findings[], recommendations[], confidence }</div></div></div><div><div class="af"><div class="af-l">Hallucination</div><div class="af-v">Only synthesises content from provided agent outputs. Flags when synthesis would require new factual claims.</div></div><div class="af"><div class="af-l">Quality Gate</div><div class="af-v">Output passes through Critic agent before delivery to user.</div></div></div></div>
+</div>
+</div>
+</section>
+<!-- S10 DEMO -->
+<section class="S" id="demo">
+<div class="Si">
+<div class="Sh"><div class="Sn">10</div><div><div class="Se">Demonstration</div><h2 class="St">Intelligence <em>Mission</em></h2><p class="Sl">A conceptual walkthrough showing GRAVITY processing a complex task -- routing subtasks to appropriate escalation levels and producing a traceable Decision Ledger.</p></div></div>
+<div class="demo-wrap">
+<div class="demo-hdr"><span><span class="demo-dot"></span><span class="demo-ht">GRAVITY Execution Engine -- Prototype Concept</span></span><span style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.1em;color:var(--ivoryf);">LOCAL . OLLAMA . ZERO API COST</span></div>
+<div class="demo-body">
+<div class="demo-row">
+<textarea class="demo-inp" id="dq" rows="2">Analyse a retail company experiencing a 12% decline in quarterly sales and recommend a data-driven recovery strategy.</textarea>
+<button class="demo-btn" id="dbn" onclick="runDemo()">Execute</button>
+</div>
+<div class="dpipe" id="dpipe"><div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--ivoryf);margin-bottom:12px;">Execution Trace -- Intelligence Decision Layer Active</div><div class="ps-list" id="pstages"></div></div>
+<div class="dres" id="dres">
+<div class="dres-hdr">Mission Complete -- Execution Summary</div>
+<div class="res-met">
+<div class="rm"><div class="rm-val">7</div><div class="rm-lbl">Components</div></div>
+<div class="rm"><div class="rm-val">43%</div><div class="rm-lbl">Deterministic</div></div>
+<div class="rm"><div class="rm-val">$0.00</div><div class="rm-lbl">API Cost</div></div>
+<div class="rm"><div class="rm-val">0.91</div><div class="rm-lbl">Quality Score</div></div>
+<div class="rm"><div class="rm-val">21s</div><div class="rm-lbl">Latency</div></div>
+</div>
+<div class="dledger">
+<div class="dl-t">Decision Ledger -- This Execution</div>
+<div class="dl-r"><span class="dl-k">Revenue data query</span><span class="dl-v green">L0 SQL . $0.00 . 0 tokens</span></div>
+<div class="dl-r"><span class="dl-k">Sales trend analysis</span><span class="dl-v green">L1 XGBoost . $0.00 . 0 tokens</span></div>
+<div class="dl-r"><span class="dl-k">Market research</span><span class="dl-v">L3 Research Agent . Ollama . $0.00</span></div>
+<div class="dl-r"><span class="dl-k">Report synthesis</span><span class="dl-v">L4 Synthesizer . Ollama . $0.00</span></div>
+<div class="dl-r"><span class="dl-k">Quality validation</span><span class="dl-v">L4 Critic . verdict: PASS . 0.91</span></div>
+<div class="dl-r"><span class="dl-k">Total LLM API cost</span><span class="dl-v green">$0.00 -- 100% local Ollama inference</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="Si v3note">Illustrative simulation only: the displayed latency, quality and token costs are not measured production results. Zero API cost does not mean zero total compute cost.</div></section>
+<!-- S11 PORTFOLIO -->
+<section class="S" id="portfolio">
+<div class="Si">
+<div class="Sh"><div class="Sn">11</div><div><div class="Se">Horizontal Infrastructure</div><h2 class="St">One Framework, <em>Many Intelligences</em></h2><p class="Sl">GRAVITY is beneath MATRIX products -- the intelligence substrate every product builds on, each configured with its domain-specific agent registry and routing policy.</p></div></div>
+<div style="border:1px solid var(--border);background:var(--goldp2);padding:24px 28px;margin-bottom:24px;"><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ivoryd);line-height:2.2;">MATRIX<br/>  Applications: Hertz . AlgoVista . Datum . Humming . Mangrove . ARPS . NOESIS . Yesdo ...<br/>  <span class="gold">Intelligence Infrastructure: GRAVITY</span><br/>    IDL . Escalation Ladder . Agents . Tools . Memory . Eval . Decision Ledger</div></div>
+<div class="port-g">
+<div class="port-c"><div class="port-n">01 Hertz Radio</div><div class="port-name">Creative Intelligence</div><div class="port-desc">Music . Live Systems</div><ul class="port-ags"><li>Audio classification (L1 ML)</li><li>Recommendation (collaborative filtering)</li><li>Creative generation agent (L3)</li><li>Playlist curation (sequential workflow)</li></ul></div>
+<div class="port-c"><div class="port-n">02 AlgoVista</div><div class="port-name">Algorithm Intelligence</div><div class="port-desc">Education . Research</div><ul class="port-ags"><li>Code agent (L3 generate + execute)</li><li>Visualisation renderer (L0 deterministic)</li><li>Complexity analyser (L0 Big-O)</li><li>Explanation agent (L2 small LLM)</li></ul></div>
+<div class="port-c"><div class="port-n">03 NOESIS</div><div class="port-name">Human Intelligence</div><div class="port-desc">Education . Career . Talent</div><ul class="port-ags"><li>Assessment scoring (L1 statistical)</li><li>Dynamic Weightage Algorithm (L0)</li><li>Career reasoning agent (L3)</li><li>Human capability graph (knowledge graph)</li></ul></div>
+<div class="port-c"><div class="port-n">04 Datum</div><div class="port-name">Business Intelligence</div><div class="port-desc">Analytics . Reporting</div><ul class="port-ags"><li>SQL agent (L0 deterministic)</li><li>Forecasting (L1 XGBoost/Prophet)</li><li>Anomaly detection (L1 Isolation Forest)</li><li>Executive report synthesizer (L4)</li></ul></div>
+<div class="port-c"><div class="port-n">05 Humming</div><div class="port-name">Operational Intelligence</div><div class="port-desc">Enterprise . Workflow</div><ul class="port-ags"><li>Workflow automation (L0 n8n)</li><li>Operational analytics (L1 statistical)</li><li>Task routing agent (L2 small LLM)</li><li>Human-in-loop approval flows (L6)</li></ul></div>
+<div class="port-c"><div class="port-n">06 Mangrove</div><div class="port-name">Sustainability Intelligence</div><div class="port-desc">ESG . Climate . Compliance</div><ul class="port-ags"><li>Climate data processing (L0)</li><li>ESG scoring (L1 statistical)</li><li>Compliance research agent (L3)</li><li>Sustainability report synthesizer (L4)</li></ul></div>
+<div class="port-c"><div class="port-n">07 ARPS</div><div class="port-name">Supply Chain Intelligence</div><div class="port-desc">Procurement . Logistics</div><ul class="port-ags"><li>Demand forecasting (L1 ARIMA/XGBoost)</li><li>Route optimisation (L0 OR-Tools)</li><li>Supplier risk research (L3 agent)</li><li>Procurement intelligence (L5 multi-agent)</li></ul></div>
+<div class="port-c"><div class="port-n">AI Agency Oman</div><div class="port-name">Client Demonstration</div><div class="port-desc">Real Estate . Food . Fashion</div><ul class="port-ags"><li>Listing content (L3 Vision + LLM)</li><li>Lead qualification (L2/L3 agent + CRM)</li><li>Demand analytics (L1 statistical)</li><li>Content pipeline (L3 sequential)</li></ul></div>
+<div class="port-c"><div class="port-n">Future Verticals</div><div class="port-name">Extensible Registry</div><div class="port-desc">Any domain MATRIX enters</div><ul class="port-ags"><li>Agent registry is domain-agnostic</li><li>New agents added without core changes</li><li>IDL routing generalises across verticals</li><li>Tool fabric reused by all products</li></ul></div>
+</div>
+</div>
+</section>
+<!-- S12 FREE TIER -->
+<section class="S" id="stack">
+<div class="Si">
+<div class="v3note">Foundational architecture / earlier planning context. The Q1 2027 execution plan and resource optimisation section below supersede conflicting schedule, cost and deployment assumptions.</div><div class="Sh"><div class="Sn">12</div><div><div class="Se">Lean Development</div><h2 class="St">Free-Tier <em>Stack</em></h2><p class="Sl">Open-source execution can avoid mandatory model subscriptions; compute, hosting and operations still cost money.</p></div></div>
+<div class="tbw">
+<table>
+<thead><tr><th>Component</th><th>Option</th><th>Purpose</th><th>Tier</th><th>Limitation</th></tr></thead>
+<tbody>
+<tr><td>Ollama</td><td style="color:var(--ivoryd);">Local runtime</td><td style="color:var(--ivoryf);font-size:12px;">LLM inference -- Llama 3.3, Mistral, Qwen2.5-VL. Zero token cost for L2-L4.</td><td><span class="ft-badge ft-free">FREE LOCAL</span></td><td style="color:var(--ivoryf);font-size:12px;">Requires local GPU or CPU.</td></tr>
+<tr><td>LangGraph</td><td style="color:var(--ivoryd);">MIT Open Source</td><td style="color:var(--ivoryf);font-size:12px;">Workflow orchestration -- sequential, parallel, conditional, loops, fallbacks</td><td><span class="ft-badge ft-free">OPEN SOURCE</span></td><td style="color:var(--ivoryf);font-size:12px;">Python engineering required.</td></tr>
+<tr><td>LiteLLM</td><td style="color:var(--ivoryd);">Open Source Proxy</td><td style="color:var(--ivoryf);font-size:12px;">Model gateway -- unified API across Ollama, OpenRouter, cloud providers</td><td><span class="ft-badge ft-free">OPEN SOURCE</span></td><td style="color:var(--ivoryf);font-size:12px;">Cloud providers still cost. Local is free.</td></tr>
+<tr><td>n8n</td><td style="color:var(--ivoryd);">Self-hosted</td><td style="color:var(--ivoryf);font-size:12px;">Visual workflow automation, triggers, AI nodes, client integrations</td><td><span class="ft-badge ft-self">SELF-HOSTED</span></td><td style="color:var(--ivoryf);font-size:12px;">Requires server (Hetzner ~5 EUR/mo)</td></tr>
+<tr><td>FastAPI</td><td style="color:var(--ivoryd);">Open Source</td><td style="color:var(--ivoryf);font-size:12px;">GRAVITY execution API, task submission, Decision Ledger endpoint</td><td><span class="ft-badge ft-free">OPEN SOURCE</span></td><td style="color:var(--ivoryf);font-size:12px;">None for local.</td></tr>
+<tr><td>scikit-learn / XGBoost</td><td style="color:var(--ivoryd);">Open Source</td><td style="color:var(--ivoryf);font-size:12px;">L0-L1 statistical and ML agents -- forecasting, classification, anomaly</td><td><span class="ft-badge ft-free">OPEN SOURCE</span></td><td style="color:var(--ivoryf);font-size:12px;">None. Pure Python.</td></tr>
+<tr><td>ChromaDB / Qdrant</td><td style="color:var(--ivoryd);">Local / Open Source</td><td style="color:var(--ivoryf);font-size:12px;">Vector storage for semantic memory, Intelligence Compression pipeline</td><td><span class="ft-badge ft-free">FREE LOCAL</span></td><td style="color:var(--ivoryf);font-size:12px;">Production scale needs managed vector DB.</td></tr>
+<tr><td>SQLite to PostgreSQL</td><td style="color:var(--ivoryd);">Local / Supabase</td><td style="color:var(--ivoryf);font-size:12px;">State storage, Decision Ledger persistence, workflow checkpoints</td><td><span class="ft-badge ft-free">FREE</span></td><td style="color:var(--ivoryf);font-size:12px;">Supabase free: 500MB, pauses on inactivity</td></tr>
+<tr><td>Docker</td><td style="color:var(--ivoryd);">Docker Desktop</td><td style="color:var(--ivoryf);font-size:12px;">Containerises all GRAVITY services. Code Agent sandbox.</td><td><span class="ft-badge ft-free">FREE LOCAL</span></td><td style="color:var(--ivoryf);font-size:12px;">Free for personal/small team use.</td></tr>
+<tr><td>Commercial LLM APIs</td><td style="color:var(--ivoryd);">OpenAI / Anthropic</td><td style="color:var(--ivoryf);font-size:12px;">High-quality inference for verified edge cases only</td><td><span class="ft-badge ft-paid">PAID OPTIONAL</span></td><td style="color:var(--ivoryf);font-size:12px;">Not required for prototype.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- S13 ROADMAP -->
+<section class="S" id="roadmap">
+<div class="Si">
+<div class="v3note">Foundational architecture / earlier planning context. The Q1 2027 execution plan and resource optimisation section below supersede conflicting schedule, cost and deployment assumptions.</div><div class="Sh"><div class="Sn">13</div><div><div class="Se">Product Roadmap</div><h2 class="St">Development <em>Phases</em></h2><p class="Sl">Each phase produces a client-presentable artefact. Phase 0 focuses on the IDL and Decision Ledger -- the most differentiated elements.</p></div></div>
+<div class="rm-phases" id="rmphases">
+<div class="rm-ph on" onclick="sP(0)"><div class="rm-ph-n">PHASE 0</div><div class="rm-ph-name">Architecture Prototype</div><div class="rm-ph-dur">1-2 weeks</div></div>
+<div class="rm-ph" onclick="sP(1)"><div class="rm-ph-n">PHASE 1</div><div class="rm-ph-name">Demo Framework</div><div class="rm-ph-dur">2-4 weeks</div></div>
+<div class="rm-ph" onclick="sP(2)"><div class="rm-ph-n">PHASE 2</div><div class="rm-ph-name">Client Platform</div><div class="rm-ph-dur">4-8 weeks</div></div>
+<div class="rm-ph" onclick="sP(3)"><div class="rm-ph-n">PHASE 3</div><div class="rm-ph-name">Pilot</div><div class="rm-ph-dur">8-12 weeks</div></div>
+<div class="rm-ph" onclick="sP(4)"><div class="rm-ph-n">PHASE 4</div><div class="rm-ph-name">Platformization</div><div class="rm-ph-dur">12+ weeks</div></div>
+</div>
+<div class="rm-det on" id="rd0"><div class="rd-col"><h5>Goals</h5><ul><li>Task Descriptor schema and Problem Profile object</li><li>Rule-based IDL -- Escalation Ladder L0-L6</li><li>Integrate Ollama local models</li><li>Decision Ledger: record every routing decision</li><li>LangGraph basic workflow (sequential + parallel)</li><li>First execution trace with VoI score per task</li></ul></div><div class="rd-col"><h5>Stack and Output</h5><ul><li>Python + FastAPI + LangGraph + Ollama</li><li>scikit-learn + XGBoost + Prophet for L1 agents</li><li>SQLite for Decision Ledger persistence</li><li>ChromaDB for vector storage</li><li>Docker Compose local deployment</li><li>Deliverable: Running demo -- Decision Ledger visible</li></ul></div></div>
+<div class="rm-det" id="rd1"><div class="rd-col"><h5>Goals</h5><ul><li>3-5 working demonstration workflows across all escalation levels</li><li>Intelligence Compression pipeline (embed, cluster, sample, LLM)</li><li>Tool registry with MCP integration</li><li>Adaptive Reasoning Budget with early stopping logic</li><li>Evaluation and quality scoring per agent</li><li>Execution dashboard showing Decision Ledger in UI</li></ul></div><div class="rd-col"><h5>Client Deliverables</h5><ul><li>Demo: Analyse 12% declining sales, recovery strategy</li><li>Demo: Forecast demand from CSV -- L1 XGBoost, $0.00</li><li>Demo: Summarise 50 complaints -- Intelligence Compression</li><li>Demo: Research Oman real estate -- Multi-agent L5</li><li>Decision Ledger shows why each route was chosen</li></ul></div></div>
+<div class="rm-det" id="rd2"><div class="rd-col"><h5>Goals</h5><ul><li>Reusable workflow templates per domain</li><li>Client-specific agent configurations</li><li>Multi-model routing (feature-based statistical)</li><li>Configuration UI for non-engineers</li><li>n8n visual workflow integration</li></ul></div><div class="rd-col"><h5>Client Deliverable</h5><ul><li>Proposed client pilot deployment (not confirmed)</li><li>Target: validate selected vertical workflows</li><li>Client demonstrates GRAVITY capability to her own customers</li><li>Decision Ledger visible to client as transparency feature</li><li>Monthly infra cost: ~$80-140, mostly VPS not API</li></ul></div></div>
+<div class="rm-det" id="rd3"><div class="rd-col"><h5>Goals</h5><ul><li>One real client problem with real data</li><li>Production-like reliability metrics</li><li>Feedback loop operational -- routing history informs future decisions</li><li>Cost tracking per task in Decision Ledger</li><li>Learned router begins training (Phase 3 routing)</li></ul></div><div class="rd-col"><h5>Success Criteria</h5><ul><li>Task success rate: above 85%</li><li>Routing accuracy: above 90%</li><li>Tasks solved at L0-L1 (no LLM): above 40%</li><li>Hallucination rate: below 5%</li><li>Average cost per task: below $0.02</li><li>Human escalation rate: below 10%</li></ul></div></div>
+<div class="rm-det" id="rd4"><div class="rd-col"><h5>Goals</h5><ul><li>Multi-tenancy: isolated client workspaces</li><li>Agent marketplace -- community-contributed domain agents</li><li>Visual workflow builder -- configure without code</li><li>Policy engine per client and domain</li><li>Adaptive routing: Phase 4 contextual bandit / RL</li></ul></div><div class="rd-col"><h5>Vision</h5><ul><li>GRAVITY as licensable platform for other studios</li><li>MATRIX builds agent packages per industry vertical</li><li>Clients self-configure routing policies</li><li>GRAVITY becomes MATRIX core IP moat</li><li>Status: Planned -- not yet scoped</li></ul></div></div>
+</div>
+</section>
+<!-- S14 KPI -->
+<section class="S" id="kpi">
+<div class="Si">
+<div class="Sh"><div class="Sn">14</div><div><div class="Se">Measurement</div><h2 class="St">KPI <em>Framework</em></h2><p class="Sl">GRAVITY introduces a signature MATRIX metric: Computational Efficiency -- the proportion of tasks solved without LLMs or multi-agent execution.</p></div></div>
+<h4 class="h4" style="margin-bottom:12px;">Computational Efficiency -- 100 Tasks</h4>
+<p class="p" style="font-size:13px;">Traditional: 100 tasks to 100 LLM calls. GRAVITY allocates across escalation levels:</p>
+<div class="eff-bars" id="effbars">
+<div class="eff-row"><div class="eff-lbl">L0 Deterministic</div><div class="eff-wrap"><div class="eff-bar eb-det" id="eb1" style="width:0%">42 tasks</div></div></div>
+<div class="eff-row"><div class="eff-lbl">L1 Statistical / ML</div><div class="eff-wrap"><div class="eff-bar eb-stat" id="eb2" style="width:0%">21 tasks</div></div></div>
+<div class="eff-row"><div class="eff-lbl">L2 Small LLM (local)</div><div class="eff-wrap"><div class="eff-bar eb-llm" id="eb3" style="width:0%">22 tasks</div></div></div>
+<div class="eff-row"><div class="eff-lbl">L3 Specialist Agent</div><div class="eff-wrap"><div class="eff-bar eb-agent" id="eb4" style="width:0%">10 tasks</div></div></div>
+<div class="eff-row"><div class="eff-lbl">L5 Multi-Agent</div><div class="eff-wrap"><div class="eff-bar eb-multi" id="eb5" style="width:0%">5 tasks</div></div></div>
+</div>
+<p style="font-size:11px;color:var(--ivoryf);margin-top:8px;font-style:italic;">63% solved without any LLM call. Only 5% require multi-agent workflows. All inference is local Ollama.</p>
+<div class="kpi-g" style="margin-top:36px;">
+<div class="kpi-c"><div class="kpi-l">Task Success Rate</div><div class="kpi-v">Target<span class="kpi-u">above 85%</span></div></div>
+<div class="kpi-c"><div class="kpi-l">Routing Accuracy</div><div class="kpi-v">Target<span class="kpi-u">above 90%</span></div></div>
+<div class="kpi-c"><div class="kpi-l">Cost per Task</div><div class="kpi-v">Target<span class="kpi-u">below $0.02</span></div></div>
+<div class="kpi-c"><div class="kpi-l">Tasks Without LLM</div><div class="kpi-v">Target<span class="kpi-u">above 40%</span></div></div>
+<div class="kpi-c"><div class="kpi-l">Hallucination Rate</div><div class="kpi-v">Target<span class="kpi-u">below 5%</span></div></div>
+<div class="kpi-c"><div class="kpi-l">Human Escalation</div><div class="kpi-v">Target<span class="kpi-u">below 10%</span></div></div>
+<div class="kpi-c"><div class="kpi-l">Avg Latency L0-L2</div><div class="kpi-v">Target<span class="kpi-u">below 2s</span></div></div>
+<div class="kpi-c"><div class="kpi-l">VoI Prediction Acc.</div><div class="kpi-v">Track<span class="kpi-u">per route</span></div></div>
+<div class="kpi-c"><div class="kpi-l">Recovery Rate</div><div class="kpi-v">Target<span class="kpi-u">above 95%</span></div></div>
+</div>
+</div>
+<div class="Si v3note">Existing figures are illustrative or targets. Latest reported token example: 1,700 baseline versus 600 execution + 500 decision tokens = 1,100 total (35.3% reduction); not a controlled benchmark. Energy savings not established.</div></section>
+<!-- S15 WHAT GRAVITY IS NOT -->
+<section class="S" id="not">
+<div class="Si">
+<div class="Sh"><div class="Sn">15</div><div><div class="Se">Positioning</div><h2 class="St">What GRAVITY <em>Is Not</em></h2><p class="Sl">Clear positioning requires stating what GRAVITY is not. These distinctions matter for communicating the product to technical audiences and enterprise clients alike.</p></div></div>
+<div class="not-g">
+<div class="not-c not-not"><h4 class="h4">GRAVITY is not</h4>
+<ul class="not-list">
+<li>A chatbot, AI assistant, or LLM wrapper</li>
+<li>A collection of prompts or prompt templates</li>
+<li>An agent swarm that routes everything to LLMs</li>
+<li>A cost-cutting tool that blindly minimises AI usage</li>
+<li>A replacement for statistical modelling or software engineering</li>
+<li>A workflow automation tool alone (Zapier equivalent)</li>
+<li>A model marketplace or API aggregator</li>
+<li>A fully autonomous, unsupervised system</li>
+<li>A finished SaaS product -- it is a demonstrable framework</li>
+</ul>
+</div>
+<div class="not-c not-is"><h4 class="h4">GRAVITY is</h4>
+<ul class="not-list">
+<li>An Adaptive Intelligence Allocation System</li>
+<li>A framework that optimises Quality x Reliability x Latency x Cost x Risk</li>
+<li>An escalation system that starts at L0 and climbs only when necessary</li>
+<li>A Decision Ledger system -- every routing decision is explainable</li>
+<li>A model-agnostic, domain-reusable intelligence infrastructure</li>
+<li>The technology substrate on which all MATRIX products are built</li>
+<li>A closed-loop adaptive system that learns from execution feedback</li>
+<li>MATRIX's answer to: what is the optimal form of intelligence for this task?</li>
+<li>A framework that may deliberately spend zero LLM tokens and explain why</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- COMPETITIVE -->
+<section class="S" id="comp">
+<div class="Si">
+<div class="v3note">Foundational architecture / earlier planning context. The Q1 2027 execution plan and resource optimisation section below supersede conflicting schedule, cost and deployment assumptions.</div><div class="Sh"><div class="Sn">16</div><div><div class="Se">Market Position</div><h2 class="St">Competitive <em>Positioning</em></h2><p class="Sl">GRAVITY claims a different architectural philosophy -- one that existing frameworks intentionally leave out of scope.</p></div></div>
+<table class="comp-t">
+<thead><tr><th>Capability</th><th>Traditional</th><th>Single LLM</th><th>Multi-Agent</th><th class="gc">GRAVITY</th></tr></thead>
+<tbody>
+<tr><td>Deterministic computation (L0)</td><td class="cy">Yes</td><td class="cn">No</td><td class="cn">No</td><td class="gc cy">Yes</td></tr>
+<tr><td>Statistical / ML models (L1)</td><td class="cp2">Partial</td><td class="cn">No</td><td class="cn">No</td><td class="gc cy">Yes</td></tr>
+<tr><td>LLM reasoning</td><td class="cn">No</td><td class="cy">Yes</td><td class="cy">Yes</td><td class="gc cy">Yes</td></tr>
+<tr><td>Agent orchestration</td><td class="cn">No</td><td class="cn">No</td><td class="cy">Yes</td><td class="gc cy">Yes</td></tr>
+<tr><td>Intelligence Decision Layer</td><td class="cn">No</td><td class="cn">No</td><td class="cn">No</td><td class="gc cy">Yes</td></tr>
+<tr><td>Escalation Ladder L0-L6</td><td class="cn">No</td><td class="cn">No</td><td class="cn">No</td><td class="gc cy">Yes</td></tr>
+<tr><td>Value of Intelligence (VoI)</td><td class="cn">No</td><td class="cn">No</td><td class="cn">No</td><td class="gc cy">Yes</td></tr>
+<tr><td>Decision Ledger (explainable routing)</td><td class="cn">No</td><td class="cn">No</td><td class="cp2">Partial</td><td class="gc cy">Yes</td></tr>
+<tr><td>Intelligence Compression</td><td class="cn">No</td><td class="cn">No</td><td class="cn">No</td><td class="gc cy">Yes</td></tr>
+<tr><td>Adaptive Reasoning Budget</td><td class="cn">No</td><td class="cn">No</td><td class="cn">No</td><td class="gc cy">Yes</td></tr>
+<tr><td>Feedback loop to learned routing</td><td class="cn">No</td><td class="cn">No</td><td class="cp2">Partial</td><td class="gc cy">Yes</td></tr>
+<tr><td>Zero-cost local prototype</td><td class="cp2">Partial</td><td class="cp2">Partial</td><td class="cp2">Partial</td><td class="gc cy">Yes</td></tr>
+</tbody>
+</table>
+<p style="font-size:11px;color:var(--ivoryf);margin-top:10px;">LangGraph, AutoGen, OpenAI Agents SDK are respected frameworks. GRAVITY builds on their primitives while adding the IDL, Escalation Ladder, VoI, and Decision Ledger layers they intentionally leave out of scope.</p>
+</div>
+</section>
+ ═══════════════════════════════════════════════════════════════════
+     S17 — IMPLEMENTATION ARCHITECTURE
+     Hybrid Event-Driven Intelligence Platform
+     Source: Architectural recommendation — December 2026
+═══════════════════════════════════════════════════════════════════ 
+<section class="S" id="impl-arch">
+<div class="Si">
+<div class="v3note">Foundational architecture / earlier planning context. The Q1 2027 execution plan and resource optimisation section below supersede conflicting schedule, cost and deployment assumptions.</div><!-- Section header -->
+<div class="Sh">
+<div class="Sn">17</div>
+<div>
+<div class="Se">Real Implementation</div>
+<h2 class="St">The Architecture <em>We Actually Build</em></h2>
+<p class="Sl">GRAVITY's conceptual layers are correct. The question is what substrate executes them on a real server — and the answer is not microservices everywhere.</p>
+</div>
+</div>
+<!-- Hero principle -->
+<div class="arch-hero">
+<div class="arch-hero-tag">Architectural Recommendation — December 2026</div>
+<div class="arch-hero-t">A <em>Hybrid Event-Driven Intelligence Platform</em><br/>with a modular control plane and capability-specific worker pools</div>
+<div style="width:48px;height:1px;background:var(--gold);margin:20px auto;"></div>
+<div class="arch-hero-sub">Policy-driven · Event-enabled · Heterogeneous execution lanes</div>
+</div>
+<!-- Core principle callout -->
+<div class="arch-principle">
+<div class="arch-principle-lbl">Central Architectural Law</div>
+<div class="arch-principle-t">"Events move work. The decision layer decides what kind of worker should consume the work."</div>
+</div>
+<!-- Master Architecture Diagram -->
+<h4 class="h4" style="margin-bottom:16px;">System Architecture — Hybrid Event-Driven Model</h4>
+<div class="dbox" style="margin-bottom:36px;">
+<svg class="dsvg" viewbox="0 0 860 720" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="a17" markerheight="7" markerwidth="7" orient="auto" refx="5" refy="3.5">
+<polygon fill="#2E2E2E" points="0 0, 7 3.5, 0 7"></polygon>
+</marker>
+<marker id="ag" markerheight="7" markerwidth="7" orient="auto" refx="5" refy="3.5">
+<polygon fill="#B8960C" points="0 0, 7 3.5, 0 7"></polygon>
+</marker>
+<marker id="agr" markerheight="7" markerwidth="7" orient="auto" refx="5" refy="3.5">
+<polygon fill="#4A8F6A" points="0 0, 7 3.5, 0 7"></polygon>
+</marker>
+</defs>
+<!-- USER -->
+<text fill="#888480" font-family="JetBrains Mono" font-size="9" letter-spacing="3" text-anchor="middle" x="430" y="22">USER</text>
+<line marker-end="url(#a17)" stroke="#2E2E2E" stroke-width="1" x1="430" x2="430" y1="26" y2="44"></line>
+<!-- EXPERIENCE / API -->
+<rect fill="#141414" height="40" stroke="#262626" stroke-width="1" width="320" x="270" y="44"></rect>
+<text fill="#C8C4BC" font-family="JetBrains Mono" font-size="9" letter-spacing="2" text-anchor="middle" x="430" y="60">EXPERIENCE / API LAYER</text>
+<text fill="#888480" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="430" y="76">FastAPI · SSE · WebSocket</text>
+<line marker-end="url(#a17)" stroke="#2E2E2E" stroke-width="1" x1="430" x2="430" y1="84" y2="104"></line>
+<text fill="#888480" font-family="JetBrains Mono" font-size="8" x="445" y="98">Task / Mission</text>
+<!-- GRAVITY CONTROL PLANE -->
+<rect fill="#1A1A1A" height="100" stroke="#B8960C" stroke-width="1.5" width="520" x="170" y="104"></rect>
+<text fill="#B8960C" font-family="JetBrains Mono" font-size="10" letter-spacing="3" text-anchor="middle" x="430" y="122">GRAVITY CONTROL PLANE</text>
+<!-- Five control components -->
+<rect fill="#141414" height="26" stroke="#262626" stroke-width="1" width="88" x="185" y="130"></rect>
+<text fill="#888480" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="229" y="147">Intent Parser</text>
+<rect fill="#141414" height="26" stroke="#262626" stroke-width="1" width="88" x="281" y="130"></rect>
+<text fill="#888480" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="325" y="147">Problem Profiler</text>
+<rect fill="#141414" height="26" stroke="#B8960C" stroke-width="1" width="88" x="377" y="130"></rect>
+<text fill="#B8960C" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="421" y="147">Intel. Router</text>
+<rect fill="#141414" height="26" stroke="#262626" stroke-width="1" width="88" x="473" y="130"></rect>
+<text fill="#888480" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="517" y="147">Policy Engine</text>
+<rect fill="#141414" height="26" stroke="#262626" stroke-width="1" width="88" x="569" y="130"></rect>
+<text fill="#888480" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="613" y="147">Workflow Planner</text>
+<text fill="#555" font-family="JetBrains Mono" font-size="8" letter-spacing="1" text-anchor="middle" x="430" y="190">ROUTING DECISION</text>
+<!-- Fork to sync / async -->
+<line marker-end="url(#a17)" stroke="#2E2E2E" stroke-width="1" x1="430" x2="430" y1="204" y2="220"></line>
+<line stroke="#2E2E2E" stroke-width="1" x1="430" x2="240" y1="220" y2="220"></line>
+<line stroke="#2E2E2E" stroke-width="1" x1="430" x2="620" y1="220" y2="220"></line>
+<!-- SIMPLE/FAST label -->
+<text fill="#4A8F6A" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="240" y="215">SIMPLE / FAST</text>
+<line marker-end="url(#agr)" stroke="#1A4A2A" stroke-width="1" x1="240" x2="240" y1="220" y2="250"></line>
+<rect fill="#0F1F17" height="38" stroke="#1A4A2A" stroke-width="1" width="160" x="160" y="250"></rect>
+<text fill="#4A8F6A" font-family="JetBrains Mono" font-size="8.5" text-anchor="middle" x="240" y="266">Synchronous Path</text>
+<text fill="#3A6A4A" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="240" y="280">Direct Execution</text>
+<!-- COMPLEX/LONG label -->
+<text fill="#6A4A8F" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="620" y="215">COMPLEX / LONG</text>
+<line marker-end="url(#a17)" stroke="#6A4A8F" stroke-width="1" x1="620" x2="620" y1="220" y2="250"></line>
+<rect fill="#110F1A" height="38" stroke="#3A2A5A" stroke-width="1" width="160" x="540" y="250"></rect>
+<text fill="#6A4A8F" font-family="JetBrains Mono" font-size="8.5" text-anchor="middle" x="620" y="266">Event / Job Path</text>
+<text fill="#4A3A6A" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="620" y="280">Redis Streams / NATS</text>
+<!-- Merge to CAPABILITY EXECUTION PLANE -->
+<line stroke="#2E2E2E" stroke-width="1" x1="240" x2="240" y1="288" y2="340"></line>
+<line marker-end="url(#a17)" stroke="#2E2E2E" stroke-width="1" x1="240" x2="380" y1="340" y2="340"></line>
+<line stroke="#2E2E2E" stroke-width="1" x1="620" x2="620" y1="288" y2="340"></line>
+<line marker-end="url(#a17)" stroke="#2E2E2E" stroke-width="1" x1="620" x2="480" y1="340" y2="340"></line>
+<rect fill="#141414" height="44" stroke="#262626" stroke-width="1.5" width="400" x="230" y="328"></rect>
+<text fill="#C8C4BC" font-family="JetBrains Mono" font-size="9" letter-spacing="2" text-anchor="middle" x="430" y="346">CAPABILITY EXECUTION PLANE</text>
+<text fill="#555" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="430" y="362">Resource-Aware Worker Pools</text>
+<!-- Five worker types -->
+<line marker-end="url(#a17)" stroke="#2E2E2E" stroke-width="1" x1="300" x2="175" y1="372" y2="410"></line>
+<line marker-end="url(#a17)" stroke="#2E2E2E" stroke-width="1" x1="355" x2="310" y1="372" y2="410"></line>
+<line marker-end="url(#a17)" stroke="#2E2E2E" stroke-width="1" x1="430" x2="430" y1="372" y2="410"></line>
+<line marker-end="url(#a17)" stroke="#2E2E2E" stroke-width="1" x1="505" x2="550" y1="372" y2="410"></line>
+<line marker-end="url(#a17)" stroke="#2E2E2E" stroke-width="1" x1="560" x2="685" y1="372" y2="410"></line>
+<!-- DATA WORKER -->
+<rect fill="#0F1F17" height="66" stroke="#1A4A2A" stroke-width="1" width="130" x="110" y="410"></rect>
+<text fill="#4A8F6A" font-family="JetBrains Mono" font-size="8" letter-spacing="1" text-anchor="middle" x="175" y="428">DATA WORKER</text>
+<text fill="#3A6A4A" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="175" y="444">pandas · SQL</text>
+<text fill="#3A6A4A" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="175" y="458">Transformations</text>
+<text fill="#3A6A4A" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="175" y="470">Pareto · Aggregation</text>
+<!-- STATS / ML WORKER -->
+<rect fill="#1A1A0A" height="66" stroke="#4A4A1A" stroke-width="1" width="116" x="253" y="410"></rect>
+<text fill="#8F8F4A" font-family="JetBrains Mono" font-size="8" letter-spacing="1" text-anchor="middle" x="311" y="428">STATS / ML</text>
+<text fill="#6A6A3A" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="311" y="444">sklearn · XGBoost</text>
+<text fill="#6A6A3A" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="311" y="458">Prophet · ARIMA</text>
+<text fill="#6A6A3A" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="311" y="470">Clustering · Anomaly</text>
+<!-- OPTIMIZER WORKER -->
+<rect fill="#1A1400" height="66" stroke="#3A3200" stroke-width="1" width="100" x="380" y="410"></rect>
+<text fill="#7A7000" font-family="JetBrains Mono" font-size="8" letter-spacing="1" text-anchor="middle" x="430" y="428">OPTIMIZER</text>
+<text fill="#5A5000" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="430" y="444">OR-Tools</text>
+<text fill="#5A5000" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="430" y="458">scipy</text>
+<text fill="#5A5000" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="430" y="470">Routing · Scheduling</text>
+<!-- LLM WORKER -->
+<rect fill="#110F1A" height="66" stroke="#3A2A5A" stroke-width="1" width="114" x="493" y="410"></rect>
+<text fill="#6A4A8F" font-family="JetBrains Mono" font-size="8" letter-spacing="1" text-anchor="middle" x="550" y="428">LLM WORKER</text>
+<text fill="#4A3A6A" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="550" y="444">Ollama local</text>
+<text fill="#4A3A6A" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="550" y="458">LiteLLM gateway</text>
+<text fill="#4A3A6A" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="550" y="470">Reasoning · Synthesis</text>
+<!-- MEDIA / CODE WORKER -->
+<rect fill="#1A0F10" height="66" stroke="#4A2020" stroke-width="1" width="128" x="620" y="410"></rect>
+<text fill="#8F4A4A" font-family="JetBrains Mono" font-size="8" letter-spacing="1" text-anchor="middle" x="684" y="428">MEDIA / CODE</text>
+<text fill="#6A3A3A" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="684" y="444">Future GPU workers</text>
+<text fill="#6A3A3A" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="684" y="458">Vision · Image gen</text>
+<text fill="#6A3A3A" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="684" y="470">Code generation</text>
+<!-- EVALUATION ENGINE -->
+<line stroke="#2E2E2E" stroke-width="1" x1="175" x2="380" y1="476" y2="550"></line>
+<line stroke="#2E2E2E" stroke-width="1" x1="311" x2="390" y1="476" y2="550"></line>
+<line stroke="#2E2E2E" stroke-width="1" x1="430" x2="430" y1="476" y2="550"></line>
+<line stroke="#2E2E2E" stroke-width="1" x1="550" x2="470" y1="476" y2="550"></line>
+<line stroke="#2E2E2E" stroke-width="1" x1="684" x2="480" y1="476" y2="550"></line>
+<rect fill="#141414" height="38" opacity=".8" stroke="#B8960C" stroke-width="1" width="300" x="280" y="550"></rect>
+<text fill="#B8960C" font-family="JetBrains Mono" font-size="9" letter-spacing="2" text-anchor="middle" x="430" y="566">EVALUATION ENGINE</text>
+<text fill="#888480" font-family="JetBrains Mono" font-size="7.5" text-anchor="middle" x="430" y="580">Quality · Cost · Latency · Confidence</text>
+<!-- Fork: RESULT / ESCALATION -->
+<line marker-end="url(#a17)" stroke="#2E2E2E" stroke-width="1" x1="350" x2="280" y1="588" y2="618"></line>
+<line marker-end="url(#a17)" stroke="#2E2E2E" stroke-width="1" x1="510" x2="580" y1="588" y2="618"></line>
+<rect fill="#0F1F17" height="32" stroke="#1A4A2A" stroke-width="1" width="160" x="200" y="618"></rect>
+<text fill="#4A8F6A" font-family="JetBrains Mono" font-size="8.5" text-anchor="middle" x="280" y="638">USER OUTPUT</text>
+<rect fill="#1A100A" height="32" stroke="#4A2A1A" stroke-width="1" width="160" x="500" y="618"></rect>
+<text fill="#8F6A4A" font-family="JetBrains Mono" font-size="8.5" text-anchor="middle" x="580" y="638">ESCALATION / RETRY</text>
+<!-- DECISION LEDGER + FEEDBACK -->
+<line stroke="#2E2E2E" stroke-width="1" x1="280" x2="280" y1="650" y2="680"></line>
+<line marker-end="url(#a17)" stroke="#2E2E2E" stroke-width="1" x1="280" x2="360" y1="680" y2="680"></line>
+<rect fill="#1E1E1E" height="28" stroke="#B8960C" stroke-width="1" width="140" x="360" y="668"></rect>
+<text fill="#B8960C" font-family="JetBrains Mono" font-size="8" letter-spacing="2" text-anchor="middle" x="430" y="686">DECISION LEDGER</text>
+<line marker-end="url(#a17)" stroke="#2E2E2E" stroke-width="1" x1="500" x2="560" y1="682" y2="682"></line>
+<rect fill="#141414" height="28" stroke="#262626" stroke-width="1" width="100" x="560" y="668"></rect>
+<text fill="#888480" font-family="JetBrains Mono" font-size="8" text-anchor="middle" x="610" y="686">FEEDBACK</text>
+<!-- Feedback arrow back to Control Plane -->
+<line opacity=".3" stroke="#B8960C" stroke-width="1" x1="660" x2="760" y1="682" y2="682"></line>
+<line opacity=".3" stroke="#B8960C" stroke-width="1" x1="760" x2="760" y1="682" y2="154"></line>
+<line marker-end="url(#ag)" opacity=".3" stroke="#B8960C" stroke-width="1" x1="760" x2="692" y1="154" y2="154"></line>
+<text fill="#B8960C" font-family="JetBrains Mono" font-size="8" opacity=".5" text-anchor="middle" transform="rotate(90 775 420)" x="775" y="420">Learned Routing Feedback</text>
+</svg>
+</div>
+<!-- Why Hybrid Event-Driven -->
+<h3 class="h3" style="margin-bottom:12px;">Why Hybrid Event-Driven?</h3>
+<p class="p" style="margin-bottom:24px;">Workloads on GRAVITY are wildly different in shape. A Pareto analysis over a CSV may complete in 500 ms. A multi-agent research mission may run for 30 seconds. A single architecture must serve both — without the overhead of an event queue for simple tasks or the brittleness of a synchronous stack for complex ones.</p>
+<div class="wl-grid">
+<div class="wl-c">
+<div class="wl-lbl">A · Pareto Analysis</div>
+<div class="wl-title">Deterministic. No agent needed.</div>
+<div class="wl-pipe">
+<span>Upload CSV</span>
+<span class="arr">→ Profile</span>
+<span>→ Group · Sort</span>
+<span class="arr">→ Cumulative %</span>
+<span>→ Pareto chart</span>
+</div>
+<span class="wl-badge fast">Synchronous · 500ms–2s</span>
+</div>
+<div class="wl-c">
+<div class="wl-lbl">B · Clustering + Classification</div>
+<div class="wl-title">Compute job, not an agent conversation.</div>
+<div class="wl-pipe">
+<span>CSV profiling</span>
+<span class="arr">→ Feature selection</span>
+<span>→ Scaling · K-Means</span>
+<span class="arr">→ Silhouette eval</span>
+<span>→ Visualisation</span>
+</div>
+<span class="wl-badge compute">ML Worker · 3–15s</span>
+</div>
+<div class="wl-c">
+<div class="wl-lbl">C · Complex Business Question</div>
+<div class="wl-title">"Why are sales declining and what should management do?"</div>
+<div class="wl-pipe">
+<span>SQL + Statistics</span>
+<span class="arr">→ Anomaly detection</span>
+<span>→ External research</span>
+<span class="arr">→ LLM reasoning</span>
+<span>→ Synthesis</span>
+</div>
+<span class="wl-badge async">Event-driven · 15–60s</span>
+</div>
+</div>
+<!-- Control Plane vs Execution Plane -->
+<h3 class="h3" style="margin-bottom:12px;">The Fundamental Distinction: Control Plane vs Execution Plane</h3>
+<p class="p">This is the most important architectural decision in GRAVITY. The intelligence router should never perform heavy computation itself. It decides who does it.</p>
+<div class="plane-grid">
+<div class="plane-c plane-cp">
+<div class="plane-hdr">Control Plane — Lightweight</div>
+<p style="font-size:12px;color:var(--ivoryf);margin-bottom:14px;">Understands, decides, plans, routes, tracks. Never computes.</p>
+<ul class="plane-list">
+<li>Intent parsing and problem profiling</li>
+<li>Intelligence Decision Layer (IDL)</li>
+<li>Workflow DAG planning</li>
+<li>Policy and budget enforcement</li>
+<li>Permissions and risk assessment</li>
+<li>Escalation management</li>
+<li>Execution state tracking</li>
+<li>Decision Ledger writes</li>
+</ul>
+</div>
+<div class="plane-c plane-ep">
+<div class="plane-hdr">Execution Plane — Heavy Compute</div>
+<p style="font-size:12px;color:var(--ivoryf);margin-bottom:14px;">Does the actual work. Isolated, scalable, replaceable.</p>
+<ul class="plane-list">
+<li>Python · SQL · Pandas · NumPy</li>
+<li>Statistical models (sklearn, XGBoost, Prophet)</li>
+<li>ML training and inference</li>
+<li>LLM inference via Ollama / LiteLLM</li>
+<li>Optimisation (OR-Tools, scipy)</li>
+<li>Embeddings and vector search</li>
+<li>Document and media processing</li>
+<li>Code generation and execution</li>
+</ul>
+</div>
+</div>
+<!-- Capability Registry -->
+<h3 class="h3" style="margin-bottom:8px;">Capability Registry — Not Just an Agent Registry</h3>
+<p class="p" style="margin-bottom:6px;">The most important conceptual upgrade from the current GRAVITY design. An agent is only one type of capability. GRAVITY maintains a full Capability Registry spanning all computational paradigms. The router selects across all of them.</p>
+<div class="cap-grid">
+<div class="cap-c">
+<div class="cap-hdr">Deterministic</div>
+<ul class="cap-items">
+<li>SQL</li><li>Python</li><li>Pareto</li><li>Aggregation</li><li>Transformation</li>
+</ul>
+</div>
+<div class="cap-c">
+<div class="cap-hdr">Statistical</div>
+<ul class="cap-items">
+<li>Hypothesis Test</li><li>Regression</li><li>Forecasting</li><li>Distribution</li><li>Correlation</li>
+</ul>
+</div>
+<div class="cap-c">
+<div class="cap-hdr">ML</div>
+<ul class="cap-items">
+<li>Clustering</li><li>Classification</li><li>Anomaly Det.</li><li>Recommendation</li><li>Ranking</li>
+</ul>
+</div>
+<div class="cap-c">
+<div class="cap-hdr">Optimisation</div>
+<ul class="cap-items">
+<li>Routing</li><li>Scheduling</li><li>Allocation</li><li>LP / MIP</li><li>Heuristics</li>
+</ul>
+</div>
+<div class="cap-c">
+<div class="cap-hdr">LLM</div>
+<ul class="cap-items">
+<li>Summarisation</li><li>Reasoning</li><li>Extraction</li><li>Synthesis</li><li>NL to SQL</li>
+</ul>
+</div>
+<div class="cap-c">
+<div class="cap-hdr">Agent</div>
+<ul class="cap-items">
+<li>Research</li><li>Coding</li><li>Planning</li><li>Review</li><li>Multi-step</li>
+</ul>
+</div>
+<div class="cap-c">
+<div class="cap-hdr">Media</div>
+<ul class="cap-items">
+<li>Vision</li><li>Image gen</li><li>Audio</li><li>Video</li><li>Embedding</li>
+</ul>
+</div>
+</div>
+<!-- Resource-Aware Execution Lanes -->
+<h3 class="h3" style="margin-bottom:8px;">Resource-Aware Execution Lanes</h3>
+<p class="p" style="margin-bottom:6px;">GRAVITY routes not only by intelligence type but by resource availability. On a self-hosted server, this second dimension is critical to efficiency.</p>
+<div class="lane-grid">
+<div class="lane-c lane-cpu">
+<div class="lane-hdr">CPU Lane — Fast</div>
+<ul class="lane-items">
+<li>pandas / NumPy</li>
+<li>SQL queries</li>
+<li>Preprocessing</li>
+<li>Pareto / Apriori</li>
+<li>Statistics</li>
+<li>Light ML</li>
+<li>Chart generation</li>
+</ul>
+</div>
+<div class="lane-c lane-mem">
+<div class="lane-hdr">Memory-Heavy CPU</div>
+<ul class="lane-items">
+<li>Large datasets</li>
+<li>Feature engineering</li>
+<li>Clustering jobs</li>
+<li>Classical ML training</li>
+<li>Document processing</li>
+<li>Embeddings (local)</li>
+</ul>
+</div>
+<div class="lane-c lane-gpu">
+<div class="lane-hdr">GPU Lane</div>
+<ul class="lane-items">
+<li>LLM inference</li>
+<li>Vision models</li>
+<li>Embeddings (large)</li>
+<li>Image generation</li>
+<li>Audio models</li>
+<li>Future video</li>
+</ul>
+</div>
+<div class="lane-c lane-long">
+<div class="lane-hdr">Long-Running Job Lane</div>
+<ul class="lane-items">
+<li>Website / app generation</li>
+<li>Deep research</li>
+<li>Video generation</li>
+<li>Multi-agent workflows</li>
+<li>ML training runs</li>
+</ul>
+</div>
+</div>
+<!-- Synchronous vs Async -->
+<h3 class="h3" style="margin-bottom:8px;">Synchronous vs Asynchronous — When to Use Each</h3>
+<p class="p" style="margin-bottom:6px;">Event-driven does not mean every action must use a queue. Unnecessary async overhead degrades simple tasks. GRAVITY uses the minimum machinery each task requires.</p>
+<div class="sync-async">
+<div class="sa-c sa-sync">
+<div class="sa-hdr">Synchronous — Direct Execution</div>
+<ul class="sa-list">
+<li>Simple SQL / aggregation</li>
+<li>Basic statistics</li>
+<li>Quick classification</li>
+<li>Simple LLM response</li>
+<li>Dashboard metadata</li>
+<li>Small transformations (under 10s)</li>
+</ul>
+</div>
+<div class="sa-c sa-async">
+<div class="sa-hdr">Asynchronous / Event-Driven</div>
+<ul class="sa-list">
+<li>Large file processing</li>
+<li>ML model training</li>
+<li>Multi-step agent workflows</li>
+<li>Deep research missions</li>
+<li>Media / video generation</li>
+<li>Website or app generation</li>
+<li>Long-running agent tasks</li>
+</ul>
+</div>
+</div>
+<!-- The Four Nested Decisions -->
+<h3 class="h3" style="margin-bottom:8px;">The Four Nested Decisions GRAVITY Makes</h3>
+<p class="p" style="margin-bottom:16px;">Every incoming task passes through four sequential questions. The architecture is built to answer them efficiently, in order.</p>
+<div class="four-decisions">
+<div class="fd-c">
+<div class="fd-num">01</div>
+<div class="fd-q">What is the task?</div>
+<div class="fd-a">Intent parsing and problem profiling. Understand what the user actually needs — not just what they said. Classify the problem type and complexity.</div>
+</div>
+<div class="fd-c">
+<div class="fd-num">02</div>
+<div class="fd-q">What computational paradigm solves it?</div>
+<div class="fd-a">Select from the Capability Registry: deterministic, statistical, ML, optimisation, LLM, agent, or media. Most tasks resolve here without reaching an LLM.</div>
+</div>
+<div class="fd-c">
+<div class="fd-num">03</div>
+<div class="fd-q">What execution strategy and resource?</div>
+<div class="fd-a">Assign to the correct execution lane: CPU fast, CPU heavy, GPU, or long-running job. Allocate compute and token budget based on task complexity and risk.</div>
+</div>
+<div class="fd-c">
+<div class="fd-num">04</div>
+<div class="fd-q">When is the result good enough?</div>
+<div class="fd-a">Evaluation engine checks quality, cost, and latency. Early stopping when confidence threshold is met. Escalate one level only if insufficient — never unconditionally.</div>
+</div>
+</div>
+<!-- Deployment Stack -->
+<h3 class="h3" style="margin-bottom:8px;">Deployment Architecture — Phase by Phase</h3>
+<p class="p" style="margin-bottom:8px;">GRAVITY v1 runs entirely on a single server. The architecture is designed so individual worker pools can be promoted to separate hosts — or Kubernetes — without changing the control plane.</p>
+<div class="stack-box">
+<h4 class="h4" style="margin-bottom:4px;">Initial Docker Compose Stack (One Machine)</h4>
+<div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ivoryf);line-height:2.4;margin-top:14px;">
+<span style="color:var(--gold);">docker compose</span><br/>
+        ├── <span style="color:#4A8F6A;">gravity-api</span>         (FastAPI + SSE)<br/>
+        ├── <span style="color:#4A8F6A;">gravity-router</span>      (Control Plane)<br/>
+        ├── <span style="color:#8F8F4A;">gravity-worker-cpu</span>  (Data + Stats)<br/>
+        ├── <span style="color:#8F8F4A;">gravity-worker-ml</span>   (sklearn, XGBoost)<br/>
+        ├── <span style="color:#6A4A8F;">gravity-worker-llm</span>  (Ollama gateway)<br/>
+        ├── <span style="color:#6A4A8F;">ollama</span>              (local LLM inference)<br/>
+        ├── <span style="color:#B8960C;">redis</span>               (event streams + cache)<br/>
+        ├── <span style="color:#B8960C;">postgres</span>            (decision ledger + state)<br/>
+        ├── <span style="color:#B8960C;">minio</span>               (object store)<br/>
+        └── <span style="color:#888480;">n8n</span>                (external integrations)
+    </div>
+<div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+<h4 class="h4" style="margin-bottom:6px;">When to Move gravity-worker-llm to a GPU Machine</h4>
+<p style="font-size:12px;color:var(--ivoryf);">This is the single greatest advantage of the architecture. Move only the LLM worker — nothing else changes. The control plane routes to whichever host is registered in the worker pool. No rewrite required.</p>
+</div>
+</div>
+<div class="stack-phases">
+<div class="sp-c">
+<div class="sp-num">I</div>
+<div class="sp-t">Phase 1 — Docker Compose</div>
+<ul class="sp-items">
+<li>Single machine</li>
+<li>All services local</li>
+<li>Redis Streams events</li>
+<li>Ollama local inference</li>
+</ul>
+</div>
+<div class="sp-c">
+<div class="sp-num">II</div>
+<div class="sp-t">Phase 2 — Multiple Worker Hosts</div>
+<ul class="sp-items">
+<li>GPU machine for LLM</li>
+<li>Dedicated ML server</li>
+<li>NATS if event volume grows</li>
+<li>Control plane unchanged</li>
+</ul>
+</div>
+<div class="sp-c">
+<div class="sp-num">III</div>
+<div class="sp-t">Phase 3 — Kubernetes</div>
+<ul class="sp-items">
+<li>Multi-tenancy required</li>
+<li>GPU autoscaling</li>
+<li>High concurrency</li>
+<li>Workers only — not control plane</li>
+</ul>
+</div>
+</div>
+<!-- n8n positioning -->
+<div class="pbox" data-n="↗" style="margin-top:24px;">
+<h4 class="h4">Where n8n Fits — And Where It Does Not</h4>
+<p class="p">n8n remains in the stack — but not at the centre of intelligence routing. The correct mental model:</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px;">
+<div>
+<h4 class="h4" style="color:#4A8F6A;margin-bottom:8px;">n8n handles</h4>
+<div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ivoryf);line-height:2.1;">External integrations<br/>Scheduled workflows<br/>Business automation<br/>Notifications · CRM<br/>Webhooks · Third-party APIs</div>
+</div>
+<div>
+<h4 class="h4" style="color:var(--gold);margin-bottom:8px;">GRAVITY core handles</h4>
+<div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ivoryf);line-height:2.1;">Intelligence routing<br/>Task DAG orchestration<br/>Execution state + ledger<br/>Model selection<br/>Resource allocation + evaluation</div>
+</div>
+</div>
+</div>
+<!-- Updated Layer Architecture -->
+<h3 class="h3" style="margin-bottom:8px;margin-top:36px;">Updated GRAVITY Layer Architecture</h3>
+<p class="p" style="margin-bottom:16px;">One new layer added to the existing conceptual model. The Resource-Aware Execution Plane is what bridges beautiful architecture to a real server.</p>
+<div class="layers-new">
+<div class="ln-row"><div class="ln-num">01</div><div class="ln-name">Experience Layer</div><div class="ln-desc">FastAPI · SSE · WebSocket · UI surface</div></div>
+<div class="ln-row"><div class="ln-num">02</div><div class="ln-name">Task / Mission Layer</div><div class="ln-desc">Intent parsing · Task registration · Context establishment</div></div>
+<div class="ln-row"><div class="ln-num">03</div><div class="ln-name">Problem Profiling</div><div class="ln-desc">Sample · Distribution · Complexity · Semantic analysis</div></div>
+<div class="ln-row"><div class="ln-num">04</div><div class="ln-name">Intelligence Decision Layer</div><div class="ln-desc">VoI assessment · Adaptive budget · Token compression · Decision Ledger</div></div>
+<div class="ln-row"><div class="ln-num">05</div><div class="ln-name">Capability Graph &amp; Policy Engine</div><div class="ln-desc">Capability Registry · Scoring · Policy enforcement · Risk budget</div></div>
+<div class="ln-row"><div class="ln-num">06</div><div class="ln-name">Workflow / Agent Orchestrator</div><div class="ln-desc">LangGraph DAG · Task graph · Agent coordination · Parallel execution</div></div>
+<div class="ln-row ln-new"><div class="ln-num">07</div><div class="ln-name">Resource-Aware Execution Plane ★</div><div class="ln-desc">NEW — CPU Lane · Memory-Heavy CPU · GPU Lane · Long-Running Job Lane · Worker pool scheduling</div></div>
+<div class="ln-row"><div class="ln-num">08</div><div class="ln-name">Tool / MCP Fabric</div><div class="ln-desc">Tool registry · MCP integration · Web · Code interpreter · File system</div></div>
+<div class="ln-row"><div class="ln-num">09</div><div class="ln-name">Model Gateway</div><div class="ln-desc">Ollama · LiteLLM · Cloud API fallback · Model selection</div></div>
+<div class="ln-row"><div class="ln-num">10</div><div class="ln-name">Memory / Knowledge</div><div class="ln-desc">Short-term context · Vector store · Session + long-term memory</div></div>
+<div class="ln-row"><div class="ln-num">11</div><div class="ln-name">Evaluation / Observability</div><div class="ln-desc">Quality · Cost · Latency · Hallucination check · Confidence scoring</div></div>
+<div class="ln-row"><div class="ln-num">12</div><div class="ln-name">Decision Ledger</div><div class="ln-desc">Explainable routing record · Audit trail · Cost attribution</div></div>
+<div class="ln-row"><div class="ln-num">13</div><div class="ln-name">Feedback / Learning</div><div class="ln-desc">Execution signal → future routing improvement · Adaptive routing phases</div></div>
+</div>
+<!-- Closing principle -->
+<div class="ns" style="margin-bottom:0;">
+<div class="ns-line">Separate decision from execution.</div>
+<div class="ns-line">Separate <em>intelligence</em> from infrastructure.</div>
+<div class="ns-div"></div>
+<div class="ns-lbl">The Adaptive Intelligence Fabric — GRAVITY Implementation Principle — December 2026</div>
+</div>
+</div>
+</section><section class="S" id="adaptive"><div class="Si"><div class="Sh"><div class="Sn">18</div><div><div class="Se">Resource intelligence</div><h2 class="St">Adaptive Resource <em>Optimisation</em></h2></div></div><div class="v3note">Preserve the existing hybrid event-driven control / execution plane. Add a resource policy between capability selection and dispatch; do not replace the Bandit, MAB or Swarm mechanisms.</div><div class="v3scroll"><table class="v3table"><thead><tr><th>Stage</th><th>Implementation</th><th>Guardrail</th></tr></thead><tbody><tr><td>1 · Instrument</td><td>OpenTelemetry spans: queue, cold start, routing, prefill, generation, verification; RSS, CPU, OOM, cache hits</td><td>Tenant-scoped telemetry; record full cost</td></tr><tr><td>2 · Fast path</td><td>Deterministic pre-gate, exact cache, pooled connections, warm CPU workers</td><td>No cross-tenant cache; version keys; sensitive tasks bypass</td></tr><tr><td>3 · Resource profiles</td><td>MAFF-inspired discrete profiles: 0.5 vCPU/512 MiB; 1/1 GiB; 2/2 GiB; 4/4 GiB (initial candidates)</td><td>Profile per task class; reserve headroom; reject infeasible profiles</td></tr><tr><td>4 · Adaptive policy</td><td>Existing contextual MAB selects feasible strategy/profile pairs; update from measured cost, latency and quality</td><td>Offline exploration, bounded canary, rollback; no unsafe quality trade-off</td></tr><tr><td>5 · Placement</td><td>Existing swarm optimiser evaluates batch placement and warm capacity outside request critical path</td><td>Hard memory/CPU limits; no per-request swarm overhead</td></tr><tr><td>6 · Elastic execution</td><td>Docker Compose baseline; k3s + Knative lab; pre-created revisions per resource profile; scale-to-zero for cold-tolerant jobs</td><td>Warm minimum for latency-sensitive functions; autoscaling is not memory tuning</td></tr><tr><td>7 · Inference</td><td>ONNX Runtime / Numba for CPU tasks; llama.cpp or Ollama quantised small models; existing authorised API fallback or abstain</td><td>No Fireworks/Sarvam subscription; model quality and hardware fit tested</td></tr><tr><td>8 · Research</td><td>SAND-inspired co-location; pre-import/JIT warmup; Firecracker snapshots only in isolated KVM lab</td><td>No production snapshot of secrets; defer custom kernels and GPU fleet</td></tr></tbody></table></div><div class="v3note"><b>Optimisation objective</b><br/>Minimise wC·normalised cost + wL·normalised latency + wR·risk, subject to verified quality ≥ task threshold, memory/CPU capacity, deadline and budget. If no feasible action exists, escalate or abstain. Reward only verified outcomes; include failed attempts and idle capacity in cost.</div><div class="v3scroll"><table class="v3table"><thead><tr><th>Serverless trade-off</th><th>Mitigation</th></tr></thead><tbody><tr><td>No servers abstraction</td><td>Rent CPU capacity; account for operations and idle time. Open source is not free hosting.</td></tr><tr><td>Event-driven flow</td><td>Direct sync fast path; Redis Streams for long jobs, idempotency, retry limits, dead-letter queue.</td></tr><tr><td>Cold starts / timeouts</td><td>Warm pools, preloaded libraries, bounded concurrency, deadlines, checkpoints.</td></tr><tr><td>Observability / hidden costs</td><td>Meter storage, egress, logs, retries, CPU/RAM hours and model calls; cap spend.</td></tr><tr><td>Vendor lock-in</td><td>OCI containers, OpenTelemetry, PostgreSQL, portable event contracts; test migration.</td></tr><tr><td>Edge</td><td>Only lightweight validation or deterministic work where privacy and network measurements justify it.</td></tr></tbody></table></div><p>Research basis: <a href="https://ieeexplore.ieee.org/document/9284261">IEEE reference</a> (abstract-level review); MAFF: Self-adaptive Memory Optimization for Serverless Functions; SAND: Towards High-Performance Serverless Computing; <a href="https://www.usenix.org/conference/nsdi20/presentation/agache">Firecracker (NSDI 2020)</a>; Fireworks post-JIT snapshot research (EuroSys 2022, distinct from Fireworks AI); <a href="https://knative.dev/docs/serving/autoscaling/">Knative autoscaling</a>. Proposed adaptation, not reproduced paper results.</p></div></section><section class="S" id="q1"><div class="Si"><div class="Sh"><div class="Sn">19</div><div><div class="Se">Commercial delivery</div><h2 class="St">Q1 2027 <em>Execution Plan</em></h2></div></div><div class="v3scroll"><table class="v3table"><thead><tr><th>Month</th><th>Development work</th><th>Research / release gate</th></tr></thead><tbody><tr><td>Jan · W1–4</td><td>API hardening, cache isolation, deterministic pre-gate, telemetry, Python SDK alpha; CPU baseline</td><td>D1 core, D2 runtime, D3 SDK; R1 profiling, R2 quality, R3 security. Run tests and confirm live release.</td></tr><tr><td>Feb · W5–8</td><td>Resource profile policy, MAB feedback, warm workers, MCP server, plugin alpha, semantic cache safeguards</td><td>Benchmark fixed vs adaptive profiles; Knative lab; quality non-regression; cost cap.</td></tr><tr><td>Mar · W9–12</td><td>API/SDK/MCP/plugins scoped pilot release; limited middleware; operating layer foundation</td><td>Swarm placement experiment; load and tenant isolation tests; optional rented GPU only if justified within reserve; hardware deferred.</td></tr></tbody></table></div><div class="v3scroll"><table class="v3table"><thead><tr><th>Selling point</th><th>Q1 target</th></tr></thead><tbody><tr><td>API + Python SDK</td><td>Commercial pilot</td></tr><tr><td>MCP server / agent tools</td><td>Commercial pilot</td></tr><tr><td>Plugins</td><td>Commercial pilot, selected integrations</td></tr><tr><td>Software middleware</td><td>Limited release</td></tr><tr><td>Operating Intelligence Layer</td><td>Foundation only</td></tr><tr><td>Hardware intelligence</td><td>Deferred</td></tr></tbody></table></div><div class="v3scroll"><table class="v3table"><thead><tr><th>Budget item</th><th>Editable INR</th></tr></thead><tbody><tr><td>Developers · 3 × ₹25k × 3</td><td><input class="budget3" min="0" oninput="sumBudget3()" type="number" value="225000"/></td></tr><tr><td>Research buddies · 3 × ₹6k × 3</td><td><input class="budget3" min="0" oninput="sumBudget3()" type="number" value="54000"/></td></tr><tr><td>Latency infrastructure &amp; experiments</td><td><input class="budget3" min="0" oninput="sumBudget3()" type="number" value="75000"/></td></tr><tr><td>SDK / MCP / plugins tooling</td><td><input class="budget3" min="0" oninput="sumBudget3()" type="number" value="18000"/></td></tr><tr><td>Legal / privacy / IP</td><td><input class="budget3" min="0" oninput="sumBudget3()" type="number" value="15000"/></td></tr><tr><td>Sales / pilot marketing</td><td><input class="budget3" min="0" oninput="sumBudget3()" type="number" value="15000"/></td></tr><tr><td>Contingency</td><td><input class="budget3" min="0" oninput="sumBudget3()" type="number" value="48000"/></td></tr></tbody></table></div><div class="v3note">Total: <b id="budgetTotal3">₹4,50,000</b> · <span id="budgetRemain3">Within cap</span><br/>Planning estimates, lean stipends; no Fireworks or Sarvam spend. Infrastructure envelope includes CPU hosting, cache/storage, testing and bounded experimentation. No physical GPU purchase.</div><div class="v3scroll"><table class="v3table"><thead><tr><th>Metric</th><th>Acceptance target (proposed)</th></tr></thead><tbody><tr><td>Mixed workload P95</td><td>20–35% reduction vs same-quality baseline</td></tr><tr><td>Warm cache P95</td><td>≤50 ms server-side</td></tr><tr><td>Small deterministic P95</td><td>≤250 ms server-side</td></tr><tr><td>Quality</td><td>No material regression on held-out task-specific tests; hard gates for critical tasks</td></tr><tr><td>Cost</td><td>Cost per verified outcome below baseline, including idle capacity and retries</td></tr><tr><td>Benchmark</td><td>Cold/warm split, fixed vs adaptive profiles, P50/P95/P99, concurrency, OOM and error rate</td></tr></tbody></table></div></div></section><section class="S" id="market"><div class="Si"><div class="Sh"><div class="Sn">20</div><div><div class="Se">Competitive intelligence</div><h2 class="St">Market <em>Landscape</em></h2></div></div><h3 style="color:var(--gold)">GRAVITY vs Fireworks — selling points</h3><div class="v3scroll"><table class="v3table"><thead><tr><th>Selling point</th><th>GRAVITY</th><th>Fireworks AI</th></tr></thead><tbody><tr><th scope="row">Core proposition</th><td>Computational Adaptive Intelligence</td><td>High-performance AI inference</td></tr><tr><th scope="row">Primary objective</th><td>Minimum sufficient computation</td><td>Faster, cost-efficient model execution</td></tr><tr><th scope="row">Unified API</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td></tr><tr><th scope="row">SDK</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td></tr><tr><th scope="row">Software middleware</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">MCP server / agent tools</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">Application plugins</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">Operating Intelligence Layer</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td></tr><tr><th scope="row">Hardware-agnostic intelligence</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">Deterministic and statistical computation</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td></tr><tr><th scope="row">Adaptive computational escalation</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">Self-adaptive resource optimisation</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">Quality-constrained computation selection</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">Managed serverless model inference</th><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td></tr><tr><th scope="row">Proprietary inference engine</th><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td></tr><tr><th scope="row">Dedicated GPU infrastructure</th><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td></tr><tr><th scope="row">Model training and fine-tuning</th><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td></tr><tr><th scope="row">Sovereign model deployment</th><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td></tr><tr><th scope="row">Mission-level outcome verification</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr></tbody></table></div><h3 style="color:var(--gold)">Competitive feature landscape</h3><div class="v3scroll"><table class="v3table"><thead><tr><th>Capability / Feature</th><th>GRAVITY</th><th>Fireworks</th><th>LiteLLM</th><th>Portkey</th><th>Not Diamond</th><th>Martian</th><th>TrueFoundry</th><th>LangGraph</th></tr></thead><tbody><tr><th scope="row">Unified API</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">SDK / middleware</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td></tr><tr><th scope="row">MCP / agent integration</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td></tr><tr><th scope="row">Dynamic LLM routing</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">Cost optimisation</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">Latency optimisation</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">Context-aware intelligence allocation</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">Adaptive feedback-driven selection</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">Bandit / MAB-based computation selection</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td></tr><tr><th scope="row">Swarm-based resource optimisation</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td></tr><tr><th scope="row">Deterministic computation selection</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">Statistical / ML algorithm selection</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td></tr><tr><th scope="row">Minimum sufficient computation</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td></tr><tr><th scope="row">Multi-objective decision optimisation</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">Adaptive computation escalation</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">Workflow orchestration</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td></tr><tr><th scope="row">Response caching</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">Semantic caching</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">Prefix / KV caching</th><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td></tr><tr><th scope="row">CPU / GPU resource allocation</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td></tr><tr><th scope="row">Self-adaptive FaaS memory optimisation (MAFF-inspired)</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td></tr><tr><th scope="row">Cold-start optimisation</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td></tr><tr><th scope="row">Event-driven serverless execution</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">Edge computing integration</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">Managed model inference</th><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td></tr><tr><th scope="row">Custom GPU kernels</th><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td></tr><tr><th scope="row">Speculative decoding</th><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td></tr><tr><th scope="row">Continuous batching</th><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td></tr><tr><th scope="row">Model training / fine-tuning</th><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td></tr><tr><th scope="row">Dedicated GPU infrastructure</th><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td></tr><tr><th scope="row">Mission-level outcome verification</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">Decision ledger &amp; traceability</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td></tr><tr><th scope="row">Unified Operating Intelligence Layer</th><td><span aria-label="Supported / target" class="dot G" title="Supported / target">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td><td><span aria-label="Partial / integration-dependent" class="dot P" title="Partial / integration-dependent">●</span></td><td><span aria-label="Not established / outside scope" class="dot N" title="Not established / outside scope">—</span></td></tr></tbody></table></div><div class="v3note">Green = supported / target; gold = partial or integration-dependent; grey = not established. GRAVITY includes roadmap capabilities. Competitor ratings are indicative, carried forward from the prior comparison, not a fresh audit. Fireworks is a partial rival, not a planned dependency.</div></div></section>
+<!-- MANIFESTO -->
+<div class="manifesto" id="manifesto">
+<div class="man-in">
+<h2 class="man-t">The MATRIX<br/><em>Technology Manifesto</em></h2>
+<div class="man-lines">
+<div class="ml">When to use <em>an algorithm</em>.</div>
+<div class="ml">When to use <em>a statistical model</em>.</div>
+<div class="ml">When to use <em>a small model</em>.</div>
+<div class="ml">When to use <em>an agent</em>.</div>
+<div class="ml">When to use <em>many agents</em>.</div>
+<div class="ml">When to use <em>no AI at all</em>.</div>
+</div>
+<div class="man-close">"GRAVITY does not ask which AI model should solve the problem.<br/>GRAVITY asks what form of intelligence should solve the problem."</div>
+<p style="font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:var(--ivoryd);margin-bottom:32px;line-height:1.6;">From algorithms to agents, from data to decisions -- MATRIX orchestrates the right intelligence for the job. It is not about adding more agents. It is about knowing when not to.</p>
+<div class="ns-div"></div>
+<div class="man-sig">MATRIX -- matrika -- Evolution of Intelligence -- December 2026</div>
+</div>
+</div>
+<footer>
+<div class="ft-l">MATRIX Intelligence Infrastructure -- GRAVITY -- December 2026<br/>Architecture Concept -- Not for Public Distribution</div>
+<div class="ft-r">Prepared by Somnath Banerjee -- MATRIX</div>
+</footer>
+<script>
+window.addEventListener('scroll',()=>{const d=document.documentElement;document.getElementById('pb').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';},{passive:true});
+const secs=document.querySelectorAll('[id]');const nls=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{let c='';secs.forEach(s=>{if(s.offsetTop-120<=window.scrollY)c=s.id;});nls.forEach(a=>{a.classList.toggle('on',a.getAttribute('href')==='#'+c);});},{passive:true});
+function tL(i){document.querySelectorAll('.li').forEach((el,j)=>el.classList.toggle('on',j===i));document.querySelectorAll('.lx').forEach((el,j)=>{el.classList.toggle('on',j===i);});}
+function sA(id,btn){document.querySelectorAll('.atab').forEach(t=>t.classList.remove('on'));document.querySelectorAll('.apanel').forEach(p=>p.classList.remove('on'));btn.classList.add('on');document.getElementById('ap-'+id).classList.add('on');}
+function sP(i){document.querySelectorAll('.rm-ph').forEach((p,j)=>p.classList.toggle('on',j===i));document.querySelectorAll('.rm-det').forEach((d,j)=>{d.classList.toggle('on',j===i);});}
+function animEff(){const b=[{id:'eb1',w:42},{id:'eb2',w:21},{id:'eb3',w:22},{id:'eb4',w:10},{id:'eb5',w:5}];b.forEach(x=>{const el=document.getElementById(x.id);if(el)setTimeout(()=>el.style.width=x.w+'%',200);});}
+const eo=new IntersectionObserver(e=>{if(e[0].isIntersecting)animEff();},{threshold:.3});const ee=document.getElementById('effbars');if(ee)eo.observe(ee);
+const STEPS=[
+  {s:'Problem Profiling',d:'Analysing task. Profiling data requirements. Complexity: HIGH. VoI assessment initiated.',delay:300},
+  {s:'Intelligence Decision Layer',d:'Revenue data: L0 SQL. Trend analysis: L1 XGBoost. Research: L3 Agent. LLM calls projected: 3 (all local).',delay:800},
+  {s:'L0 SQL Agent (Deterministic)',d:'Querying quarterly revenue data directly. No LLM. Exact figures. Latency: 180ms.',delay:1500},
+  {s:'L1 Forecasting Agent (XGBoost)',d:'Running XGBoost on 18 months of sales features. Pure ML. 0 tokens consumed.',delay:2400},
+  {s:'L3 Research Agent (Ollama)',d:'Parallel market research using Ollama:llama3.3. Tools: web_search and url_fetch.',delay:4000},
+  {s:'L4 Synthesizer Agent',d:'Aggregating SQL data, XGBoost trend, and research findings into executive report.',delay:7200},
+  {s:'L4 Critic Agent',d:'Cross-validating claims against retrieved sources. Factual grounding check. Quality: 0.91.',delay:9000},
+  {s:'Decision Ledger Written',d:'L0 tasks: 2 ($0.00, 0 tokens). L1 tasks: 1 ($0.00, 0 tokens). L3-L4 tasks: 4 (local Ollama, $0.00).',delay:10400},
+  {s:'Evaluation Layer',d:'Task success: PASS. API cost: $0.00. Latency: 21s. Human escalation: Not required.',delay:11400},
+];
+function runDemo(){
+  const btn=document.getElementById('dbn');btn.disabled=true;btn.textContent='Running...';
+  const pipe=document.getElementById('dpipe');const stages=document.getElementById('pstages');const res=document.getElementById('dres');
+  pipe.classList.add('run');stages.innerHTML='';res.classList.remove('show');
+  STEPS.forEach((step,i)=>{
+    const el=document.createElement('div');el.className='ps';
+    el.innerHTML='<div class="ps-s">'+step.s+'</div><div class="ps-d">'+step.d+'</div><div class="ps-b"><div class="ps-spin"></div></div>';
+    stages.appendChild(el);
+    setTimeout(()=>{el.classList.add('vis');setTimeout(()=>{el.classList.add('done');el.querySelector('.ps-b').innerHTML='<span class="ps-ck">Done</span>';if(i===STEPS.length-1)setTimeout(()=>{res.classList.add('show');btn.disabled=false;btn.textContent='Execute';animEff();},500);},500);},step.delay);
+  });
+}
+</script>
+<script>function sumBudget3(){let t=[...document.querySelectorAll('.budget3')].reduce((a,b)=>a+Math.max(0,Number(b.value)||0),0);document.getElementById('budgetTotal3').textContent='₹'+t.toLocaleString('en-IN');document.getElementById('budgetRemain3').textContent=t>450000?'Over cap by ₹'+(t-450000).toLocaleString('en-IN'):'Remaining ₹'+(450000-t).toLocaleString('en-IN');}</script></body>
+</html>
